@@ -7,7 +7,6 @@ import { ConfirmDialog } from '../components/ConfirmDialog'
 import { EmptyState } from '../components/EmptyState'
 import { FilterBar } from '../components/FilterBar'
 import { ModuleOutline } from '../components/ModuleOutline'
-import { Celebration } from '../components/Celebration'
 import { CountUp } from '../components/CountUp'
 import { ModuleMenu } from '../components/ModuleMenu'
 import { ProgressRing } from '../components/ProgressRing'
@@ -68,7 +67,7 @@ function SectionView({
 
   return (
     <section id={`section-${section.id}`} className="scroll-mt-32" aria-labelledby={`section-title-${section.id}`}>
-      <div className="section-heading" data-complete={isComplete}>
+      <div className="section-heading glow" data-complete={isComplete}>
         <button
           type="button"
           onClick={onToggle}
@@ -84,7 +83,7 @@ function SectionView({
           </h2>
           {stats.total > 0 && (
             <>
-              <span className="text-xs font-semibold tabular-nums text-[var(--muted)]">
+              <span key={stats.complete} className="bump text-xs font-semibold tabular-nums text-[var(--muted)]">
                 {stats.complete}/{stats.total}
               </span>
               <ProgressRing
@@ -304,7 +303,7 @@ export function ModulePage({ onSearch, onSettings }: ModulePageProps) {
       <main className="page-enter mx-auto max-w-screen-2xl px-4 pb-12 pt-4 sm:px-6 lg:px-8">
         <div className="module-layout grid gap-5">
           <div className="min-w-0">
-            <section className="module-hero p-5 sm:p-6">
+            <section className="module-hero glow p-5 sm:p-6">
               <div className="flex items-center gap-4">
                 <span className="module-icon-tile text-[var(--accent-ink)]">
                   <ModuleGlyph module={module} />
@@ -457,8 +456,6 @@ export function ModulePage({ onSearch, onSettings }: ModulePageProps) {
           />
         </div>
       </main>
-
-      <Celebration key={module.slug} sections={module.sections} />
 
       <ConfirmDialog
         open={resetConfirmOpen}

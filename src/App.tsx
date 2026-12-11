@@ -7,6 +7,7 @@ import { SettingsDialog } from './components/SettingsDialog'
 import { ShortcutsDialog } from './components/ShortcutsDialog'
 import { HomePage } from './pages/HomePage'
 import { ModulePage } from './pages/ModulePage'
+import { usePointerGlow } from './hooks/usePointerGlow'
 import { FontSizeProvider, useFontSize } from './lib/fontSize'
 import { ProgressProvider, useProgress } from './lib/progress'
 import { ThemeProvider, useTheme } from './lib/theme'
@@ -23,6 +24,7 @@ function AppShell() {
   const { increase, decrease, reset } = useFontSize()
   const { setMode } = useTheme()
   const { showToast } = useToast()
+  usePointerGlow()
 
   const openSearch = useCallback(() => setSearchOpen(true), [])
   const openSettings = useCallback(() => setSettingsOpen(true), [])

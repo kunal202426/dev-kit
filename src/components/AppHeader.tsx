@@ -4,6 +4,7 @@ import { AppMark } from './AppMark'
 import { ProgressBar } from './ProgressBar'
 import { ModuleGlyph, moduleAccentStyle, moduleName } from './ModuleCard'
 import { useTheme } from '../lib/theme'
+import { runViewTransition } from '../lib/viewTransition'
 import type { Module } from '../types/content'
 
 interface AppHeaderProps {
@@ -32,7 +33,7 @@ export function AppHeader({ onSearch, onSettings, module, percent = 0 }: AppHead
           <>
             <button
               type="button"
-              onClick={() => navigate('/')}
+              onClick={() => runViewTransition('morph', () => navigate('/'))}
               className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-[var(--border)] bg-[var(--panel)] text-[var(--muted)] transition hover:border-[var(--accent)]/35 hover:text-[var(--text)]"
               aria-label="Back to all modules"
               title="Back to all modules"
@@ -67,12 +68,20 @@ export function AppHeader({ onSearch, onSettings, module, percent = 0 }: AppHead
           </button>
           <button
             type="button"
-            onClick={cycleMode}
+            onClick={(event) => {
+              const box = event.currentTarget.getBoundingClientRect()
+              const root = document.documentElement
+              root.style.setProperty('--reveal-x', `${box.left + box.width / 2}px`)
+              root.style.setProperty('--reveal-y', `${box.top + box.height / 2}px`)
+              runViewTransition('theme', cycleMode)
+            }}
             className="flex h-9 w-9 items-center justify-center rounded-lg border border-[var(--border)] bg-[var(--panel)] text-[var(--muted)] transition hover:border-[var(--accent)]/35 hover:text-[var(--text)]"
             aria-label={`Theme: ${themeLabel}. Change theme`}
             title={`Theme: ${themeLabel} (click to change)`}
           >
-            <ThemeIcon mode={mode} />
+            <span key={mode} className="spin-in">
+              <ThemeIcon mode={mode} />
+            </span>
           </button>
           <button
             type="button"

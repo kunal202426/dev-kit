@@ -1,5 +1,5 @@
 import type { CSSProperties } from 'react'
-import { Link } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 import {
   BookOpenCheck,
   Bot,
@@ -18,6 +18,7 @@ import type { LucideIcon } from 'lucide-react'
 import { ProgressRing } from './ProgressRing'
 import { useProgress } from '../lib/progress'
 import { plural } from '../lib/plural'
+import { runViewTransition } from '../lib/viewTransition'
 import type { Module } from '../types/content'
 
 export function moduleLabel(module: Module): string {
@@ -62,13 +63,21 @@ export function moduleName(module: Module): string {
 export function ModuleCard({ module, index }: { module: Module; index: number }) {
   const { counts } = useProgress()
   const stats = counts(module.stats.checkableIds)
+  const navigate = useNavigate()
 
   return (
     <Link
       to={`/m/${module.slug}`}
+      onClick={(event) => {
+        if (event.ctrlKey || event.metaKey || event.shiftKey) return
+        event.preventDefault()
+        // Naming only the clicked card lets it grow into the module header.
+        event.currentTarget.style.viewTransitionName = 'module-panel'
+        runViewTransition('morph', () => navigate(`/m/${module.slug}`))
+      }}
       style={{ ...moduleAccentStyle(module), '--i': index } as CSSProperties}
       data-module={module.slug}
-      className="module-card group flex items-center gap-4 p-5"
+      className="module-card glow group flex items-center gap-4 p-5"
       aria-label={`Open ${module.title}`}
     >
       <span className="module-icon-tile text-[var(--accent-ink)]"><ModuleGlyph module={module} /></span>

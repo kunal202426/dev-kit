@@ -1,5 +1,6 @@
 import { AlertTriangle, CheckCircle2, EyeOff, FoldVertical, LayoutList, Circle, UnfoldVertical } from 'lucide-react'
 import { FILTER_LABELS } from '../lib/filtering'
+import { useSlidingIndicator } from '../hooks/useSlidingIndicator'
 import type { FilterMode } from '../lib/filtering'
 
 interface FilterCounts {
@@ -39,10 +40,13 @@ export function FilterBar({
   onExpandAll,
   allCollapsed,
 }: FilterBarProps) {
+  const indicator = useSlidingIndicator<HTMLDivElement>('[aria-pressed="true"]', filter)
+
   return (
     <div className="filter-bar glass sticky top-14 z-30 px-4 py-2.5 sm:px-6 lg:px-8">
       <div className="mx-auto flex max-w-screen-2xl flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
-        <div className="filter-scroll flex min-w-0 items-center gap-1 overflow-x-auto pb-0.5" role="group" aria-label="Filter checklist items">
+        <div ref={indicator.ref} className="filter-scroll relative flex min-w-0 items-center gap-1 overflow-x-auto pb-0.5" role="group" aria-label="Filter checklist items">
+          <span className="slide-indicator filter-indicator" style={indicator.style} aria-hidden="true" />
           {MODES.map((mode) => {
             const Icon = FILTER_ICONS[mode]
             const active = filter === mode
@@ -52,15 +56,15 @@ export function FilterBar({
                 type="button"
                 onClick={() => onFilterChange(mode)}
                 aria-pressed={active}
-                className={`flex h-8 shrink-0 items-center gap-1.5 rounded-lg border px-2.5 text-xs font-semibold transition sm:px-3 ${
+                className={`relative flex h-8 shrink-0 items-center gap-1.5 rounded-lg border px-2.5 text-xs font-semibold transition sm:px-3 ${
                   active
-                    ? 'border-[var(--accent)]/20 bg-[var(--accent-soft)] text-[var(--accent)]'
-                    : 'border-transparent text-[var(--muted)] hover:border-[var(--border)] hover:bg-[var(--panel)] hover:text-[var(--text)]'
+                    ? 'border-transparent text-[var(--accent)]'
+                    : 'border-transparent text-[var(--muted)] hover:text-[var(--text)]'
                 }`}
               >
                 <Icon className="h-3.5 w-3.5" />
                 {FILTER_LABELS[mode]}
-                <span className="hidden tabular-nums opacity-75 sm:inline">{counts[mode]}</span>
+                <span key={counts[mode]} className="bump hidden tabular-nums opacity-75 sm:inline-block">{counts[mode]}</span>
               </button>
             )
           })}

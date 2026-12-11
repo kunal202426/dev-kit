@@ -71,7 +71,7 @@ export function Modal({
         aria-modal="true"
         aria-labelledby={title ? titleId : undefined}
         tabIndex={-1}
-        className={`surface relative flex w-full ${SIZE_CLASSES[size]} max-h-[calc(100dvh-1.5rem)] flex-col overflow-hidden rounded-2xl outline-none animate-fade-up sm:max-h-[calc(100dvh-4rem)] ${panelClassName}`}
+        className={`surface relative flex w-full ${SIZE_CLASSES[size]} max-h-[calc(100dvh-1.5rem)] flex-col overflow-hidden rounded-2xl outline-none dialog-panel sm:max-h-[calc(100dvh-4rem)] ${panelClassName}`}
       >
         {(title || description) && (
           <div className="flex shrink-0 items-start gap-4 border-b border-[var(--border)] px-4 py-3.5 pr-14 sm:px-6">

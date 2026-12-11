@@ -9,9 +9,9 @@
   animation: fade-in 280ms ease-out backwards;
 }
 
-.page-enter .home-summary,
-.page-enter .module-hero {
-  animation: rise 520ms var(--spring) backwards;
+.page-enter .home-summary {
+  background-size: 180% 100%;
+  animation: rise 520ms var(--spring) backwards, drift 9s ease-in-out infinite alternate;
 }
 
 .stagger > * {
@@ -19,16 +19,19 @@
   animation-delay: calc(80ms + var(--i, 0) * 55ms);
 }
 
+/* `rise` plays when a list opens; `reveal` is tied to scroll position. */
 .cascade > * {
-  animation: rise 420ms var(--ease-out) backwards;
+  animation: rise 420ms var(--ease-out) backwards, reveal linear both;
+  animation-timeline: auto, view();
+  animation-range: normal, entry 0% entry 7rem;
 }
 
-.cascade > :nth-child(2) { animation-delay: 40ms; }
-.cascade > :nth-child(3) { animation-delay: 80ms; }
-.cascade > :nth-child(4) { animation-delay: 120ms; }
-.cascade > :nth-child(5) { animation-delay: 160ms; }
-.cascade > :nth-child(6) { animation-delay: 200ms; }
-.cascade > :nth-child(n + 7) { animation-delay: 240ms; }
+.cascade > :nth-child(2) { animation-delay: 40ms, 0s; }
+.cascade > :nth-child(3) { animation-delay: 80ms, 0s; }
+.cascade > :nth-child(4) { animation-delay: 120ms, 0s; }
+.cascade > :nth-child(5) { animation-delay: 160ms, 0s; }
+.cascade > :nth-child(6) { animation-delay: 200ms, 0s; }
+.cascade > :nth-child(n + 7) { animation-delay: 240ms, 0s; }
 
 .content-enter {
   animation: fade-in 220ms ease-out backwards;
@@ -39,7 +42,10 @@
 }
 
 .module-card:hover {
-  transform: translateY(-0.3rem);
+  transform: perspective(40rem) rotateX(calc(var(--tilt-y, 0) * -9deg)) rotateY(calc(var(--tilt-x, 0) * 9deg))
+    translateY(-0.3rem);
+  transition-duration: 120ms, 220ms, 220ms;
+  transition-timing-function: ease-out, ease, ease;
 }
 
 .module-card:active {
@@ -51,7 +57,8 @@
 }
 
 .module-card:hover .module-icon-tile {
-  transform: scale(1.1) rotate(-6deg);
+  transform: scale(1.12) rotate(-6deg);
+  translate: calc(var(--tilt-x, 0) * 0.5rem) calc(var(--tilt-y, 0) * 0.5rem);
 }
 
 .item-card {
@@ -135,21 +142,114 @@ article.item-card:hover {
   animation: menu-in 300ms var(--spring);
 }
 
-.confetti {
-  position: fixed;
-  z-index: 60;
-  top: 45%;
-  left: 50%;
+/* Light that follows the cursor. It sits above the card's background and below its text. */
+.glow {
+  isolation: isolate;
+}
+
+.glow:not(.section-heading) {
+  position: relative;
+}
+
+.glow::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(16rem circle at var(--mx, 50%) var(--my, 50%), color-mix(in srgb, var(--accent) 20%, transparent), transparent 70%);
+  content: "";
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 300ms ease;
+}
+
+.glow:hover::before {
+  opacity: 1;
+}
+
+/* A band of the new status color sweeps across the card. */
+.item-card:has(.status-control[data-changed="true"])::after {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: linear-gradient(100deg, transparent 30%, color-mix(in srgb, var(--sweep) 30%, transparent) 50%, transparent 70%) no-repeat;
+  background-size: 250% 100%;
+  content: "";
   pointer-events: none;
 }
 
-.confetti span {
+.item-card:has(.status-control[data-changed="true"][data-status="done"])::after {
+  --sweep: var(--status-done);
+  animation: sweep-a 750ms ease-out both;
+}
+
+.item-card:has(.status-control[data-changed="true"][data-status="na"])::after {
+  --sweep: var(--status-na);
+  animation: sweep-b 750ms ease-out both;
+}
+
+.item-card:has(.status-control[data-changed="true"][data-status="gap"])::after {
+  --sweep: var(--status-gap);
+  animation: sweep-c 750ms ease-out both;
+}
+
+.item-card:has(.status-control[data-changed="true"][data-status="todo"])::after {
+  display: none;
+}
+
+.slide-indicator {
   position: absolute;
-  width: 0.5rem;
-  height: 0.75rem;
-  border-radius: 0.125rem;
-  opacity: 0;
-  animation: confetti 1300ms var(--ease-out) forwards;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  transition: transform 420ms var(--spring), width 420ms var(--spring), height 420ms var(--spring);
+}
+
+.filter-indicator {
+  border-radius: var(--radius-sm);
+  background: var(--accent-soft);
+}
+
+.outline-indicator {
+  border-left: 2px solid var(--accent);
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  background: var(--accent-soft);
+}
+
+.bump {
+  display: inline-block;
+  animation: bump 420ms var(--spring);
+}
+
+.spin-in {
+  display: grid;
+  animation: spin-in 480ms var(--spring);
+}
+
+.dialog-overlay {
+  animation: fade-in 220ms ease-out;
+}
+
+.dialog-panel {
+  animation: dialog-in 460ms var(--spring);
+}
+
+html[data-transition="morph"] .module-hero {
+  view-transition-name: module-panel;
+}
+
+::view-transition-group(module-panel) {
+  animation-duration: 480ms;
+  animation-timing-function: var(--ease-out);
+}
+
+html[data-transition="theme"]::view-transition-old(root) {
+  animation: none;
+}
+
+html[data-transition="theme"]::view-transition-new(root) {
+  animation: theme-reveal 650ms ease-in-out;
+  mix-blend-mode: normal;
 }
 
 @keyframes fade-in {
@@ -183,17 +283,58 @@ article.item-card:hover {
   from { opacity: 0; transform: scale(0.85); }
 }
 
-@keyframes confetti {
-  0% { opacity: 1; transform: translate(0, 0) rotate(0); }
-  70% { opacity: 1; }
-  100% { opacity: 0; transform: translate(var(--x), calc(var(--y) + 6rem)) rotate(var(--spin)); }
+@keyframes reveal {
+  from { opacity: 0; scale: 0.94; translate: 0 1.75rem; }
+}
+
+@keyframes drift {
+  from { background-position: 0% 0; }
+  to { background-position: 100% 0; }
+}
+
+@keyframes sweep-a {
+  from { background-position: 140% 0; }
+  to { background-position: -20% 0; }
+}
+
+@keyframes sweep-b {
+  from { background-position: 140% 0; }
+  to { background-position: -20% 0; }
+}
+
+@keyframes sweep-c {
+  from { background-position: 140% 0; }
+  to { background-position: -20% 0; }
+}
+
+@keyframes bump {
+  from { opacity: 0.3; transform: translateY(0.4rem) scale(1.3); }
+}
+
+@keyframes spin-in {
+  from { opacity: 0; transform: rotate(-120deg) scale(0.4); }
+}
+
+@keyframes dialog-in {
+  from { opacity: 0; transform: translateY(1.5rem) scale(0.94); }
+}
+
+@keyframes theme-reveal {
+  from { clip-path: circle(0 at var(--reveal-x) var(--reveal-y)); }
+  to { clip-path: circle(150% at var(--reveal-x) var(--reveal-y)); }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .confetti { display: none; }
+  .cascade > * { animation: none; }
+  .glow::before { display: none; }
   .module-card:hover,
   .module-card:hover .module-icon-tile,
   article.item-card:hover,
   .primary-action:hover,
   .status-control:hover { transform: none; }
+}
+
+/* `isolation` on the glow would otherwise trap the module menu under the section headings. */
+.module-hero.glow {
+  z-index: 25;
 }

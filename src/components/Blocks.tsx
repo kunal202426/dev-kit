@@ -141,7 +141,7 @@ function ItemCard({
       id={`item-${block.id}`}
       data-status={status}
       onClick={cardClickHandler(block.id, () => onCycle())}
-      className={`item-card surface relative cursor-pointer rounded-xl p-3.5 pl-3 sm:p-4 sm:pl-3.5 ${highlightClass(block.id, highlightId)}`}
+      className={`item-card glow surface relative cursor-pointer rounded-xl p-3.5 pl-3 sm:p-4 sm:pl-3.5 ${highlightClass(block.id, highlightId)}`}
     >
       <div className="flex items-start gap-3">
         <StatusButton status={status} onCycle={onCycle} size="sm" />
@@ -185,7 +185,7 @@ function ScenarioCard({
       id={`item-${block.id}`}
       data-status={status}
       data-density={density}
-      className={`item-card scenario-card ${highlightClass(block.id, highlightId)}`}
+      className={`item-card glow scenario-card ${highlightClass(block.id, highlightId)}`}
     >
       <div className="flex flex-wrap items-start gap-3">
         <StatusButton status={status} onCycle={onCycle} size="sm" />
@@ -244,7 +244,7 @@ function TableRowCard({
       id={`item-${row.id}`}
       data-status={status}
       onClick={cardClickHandler(row.id, onCycle)}
-      className={`item-card flex cursor-pointer gap-3 rounded-lg p-3 ${highlightClass(row.id, highlightId)}`}
+      className={`item-card glow flex cursor-pointer gap-3 rounded-lg p-3 ${highlightClass(row.id, highlightId)}`}
     >
       <StatusButton status={status} onCycle={onCycle} size="sm" />
       <div className="item-body min-w-0 flex-1">

@@ -374,8 +374,6 @@ summary {
 }
 
 .outline-link[data-active="true"] {
-  border-left-color: var(--accent);
-  background: var(--accent-soft);
   color: var(--accent-ink);
 }
 
