@@ -1,5 +1,4 @@
-import { ArrowUp, ListTree } from 'lucide-react'
-import { ProgressBar } from './ProgressBar'
+import { ArrowUp, Check, ListTree } from 'lucide-react'
 import { useProgress } from '../lib/progress'
 import { idsForSection } from '../lib/filtering'
 import type { Section } from '../types/content'
@@ -35,19 +34,17 @@ export function ModuleOutline({ sections, activeId, onNavigate }: ModuleOutlineP
                 type="button"
                 onClick={() => onNavigate(id)}
                 data-active={activeId === id}
-                className="outline-link rounded-r-lg px-2.5 py-2 text-left"
+                className="outline-link flex items-center gap-2 rounded-r-lg px-2.5 py-2 text-left"
               >
-                <div className="min-w-0">
-                  <span className="line-clamp-2 text-xs font-medium leading-snug">{section.title}</span>
-                  {stats.total > 0 && (
-                    <div className="mt-1 flex items-center gap-2">
-                      <ProgressBar percent={stats.percent} color="var(--accent)" height={3} className="flex-1" />
-                      <span className="w-7 text-right text-xs font-semibold tabular-nums text-[var(--muted)]">
-                        {stats.percent}%
-                      </span>
-                    </div>
-                  )}
-                </div>
+                <span className="line-clamp-2 min-w-0 flex-1 text-xs font-medium leading-snug">{section.title}</span>
+                {stats.total > 0 &&
+                  (stats.complete === stats.total ? (
+                    <Check className="check-pop h-3.5 w-3.5 shrink-0 text-[var(--status-done)]" aria-label="Complete" />
+                  ) : (
+                    <span className="shrink-0 text-xs tabular-nums text-[var(--muted)]">
+                      {stats.complete}/{stats.total}
+                    </span>
+                  ))}
               </button>
             )
           })}

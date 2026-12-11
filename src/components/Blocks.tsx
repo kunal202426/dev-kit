@@ -477,5 +477,5 @@ export function BlockList({ blocks, filter, hideCompleted, highlightId, compact 
     return null
   })
 
-  return <div className={compact ? 'space-y-2.5' : 'space-y-3.5'}>{rendered}</div>
+  return <div className={`cascade ${compact ? 'space-y-2.5' : 'space-y-3.5'}`}>{rendered}</div>
 }

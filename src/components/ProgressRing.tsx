@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react'
+import type { CSSProperties, ReactNode } from 'react'
 
 interface ProgressRingProps {
   percent: number
@@ -46,6 +46,7 @@ export function ProgressRing({
           strokeDasharray={circumference}
           strokeDashoffset={offset}
           className="progress-ring-value"
+          style={{ '--ring-length': circumference } as CSSProperties}
         />
       </svg>
       <span className="absolute inset-0 flex flex-col items-center justify-center">{children ?? <span className="text-xs font-bold tabular-nums">{safePercent}%</span>}</span>

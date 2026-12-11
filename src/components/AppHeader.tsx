@@ -1,8 +1,8 @@
 import { Link, useNavigate } from 'react-router-dom'
 import { ArrowLeft, Moon, Search, Settings2, Sun, Monitor } from 'lucide-react'
 import { AppMark } from './AppMark'
-import { ProgressRing } from './ProgressRing'
-import { ModuleGlyph, moduleAccentStyle } from './ModuleCard'
+import { ProgressBar } from './ProgressBar'
+import { ModuleGlyph, moduleAccentStyle, moduleName } from './ModuleCard'
 import { useTheme } from '../lib/theme'
 import type { Module } from '../types/content'
 
@@ -11,8 +11,6 @@ interface AppHeaderProps {
   onSettings: () => void
   module?: Module
   percent?: number
-  complete?: number
-  total?: number
 }
 
 function ThemeIcon({ mode }: { mode: 'system' | 'light' | 'dark' }) {
@@ -21,7 +19,7 @@ function ThemeIcon({ mode }: { mode: 'system' | 'light' | 'dark' }) {
   return <Monitor className="h-4 w-4" />
 }
 
-export function AppHeader({ onSearch, onSettings, module, percent = 0, complete = 0, total = 0 }: AppHeaderProps) {
+export function AppHeader({ onSearch, onSettings, module, percent = 0 }: AppHeaderProps) {
   const navigate = useNavigate()
   const { mode, cycleMode } = useTheme()
   const themeLabel = mode === 'system' ? 'System' : mode === 'light' ? 'Light' : 'Dark'
@@ -44,35 +42,16 @@ export function AppHeader({ onSearch, onSettings, module, percent = 0, complete 
             <span className="module-icon-tile module-icon-tile-small text-[var(--accent-ink)]">
               <ModuleGlyph module={module} className="h-5 w-5" />
             </span>
-            <div className="min-w-0 flex-1">
-              <p className="truncate text-sm font-semibold leading-tight">{module.title}</p>
-              <p className="mt-0.5 truncate text-xs text-[var(--muted)]">
-                {complete} of {total} complete <span className="px-1">·</span> {percent}%
-              </p>
-            </div>
+            <p className="min-w-0 flex-1 truncate text-sm font-semibold">{moduleName(module)}</p>
           </>
         ) : (
           <Link to="/" className="group flex min-w-0 items-center gap-2.5 rounded-lg pr-2" aria-label="Dev Kit home">
             <AppMark size={32} />
-            <span className="min-w-0">
-              <span className="block text-sm font-bold leading-tight tracking-tight">Dev Kit</span>
-              <span className="hidden text-xs text-[var(--muted)] sm:block">Offline engineering playbook</span>
-            </span>
+            <span className="text-sm font-bold tracking-tight">Dev Kit</span>
           </Link>
         )}
 
         <div className="ml-auto flex shrink-0 items-center gap-1.5">
-          {module && (
-            <ProgressRing
-              percent={percent}
-              size={34}
-              stroke={3.5}
-              className="mr-1 hidden sm:inline-flex"
-              label={`${module.title}: ${percent}% complete`}
-            >
-              <span className="text-xs font-bold tabular-nums">{percent}%</span>
-            </ProgressRing>
-          )}
           <button
             type="button"
             onClick={onSearch}
@@ -106,6 +85,7 @@ export function AppHeader({ onSearch, onSettings, module, percent = 0, complete 
           </button>
         </div>
       </div>
+      {module && <ProgressBar percent={percent} height={2} className="absolute inset-x-0 -bottom-px" />}
     </header>
   )
 }

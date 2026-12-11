@@ -1,3 +1,4 @@
+import { useRef } from 'react'
 import { AlertTriangle, Circle, CircleCheck, MinusCircle } from 'lucide-react'
 import type { Status } from '../types/content'
 
@@ -25,6 +26,10 @@ export function StatusButton({ status, onCycle, size = 'md' }: StatusButtonProps
   const Icon = STATUS_ICONS[status]
   const spacing = size === 'sm' ? 'gap-1 px-2.5 py-1.5' : 'gap-1.5 px-3 py-2'
   const iconSize = size === 'sm' ? 'h-3.5 w-3.5' : 'h-4 w-4'
+  const firstStatus = useRef(status)
+  const changed = useRef(false)
+  // Animate only after a change, so a long list does not pop on first paint.
+  if (status !== firstStatus.current) changed.current = true
 
   return (
     <button
@@ -37,8 +42,9 @@ export function StatusButton({ status, onCycle, size = 'md' }: StatusButtonProps
       aria-label={`Status: ${STATUS_LABELS[status]}. Click to change.`}
       title={`${STATUS_LABELS[status]} - click to cycle`}
       data-status={status}
+      data-changed={changed.current}
     >
-      <Icon className={iconSize} strokeWidth={2.2} />
+      <Icon key={status} className={`status-icon ${iconSize}`} strokeWidth={2.2} />
       <span>{STATUS_LABELS[status]}</span>
     </button>
   )

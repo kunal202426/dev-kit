@@ -17,7 +17,7 @@ export function ProgressBar({ percent, color = 'var(--accent)', className = '', 
       aria-valuenow={Math.round(safePercent)}
     >
       <div
-        className="h-full rounded-full transition-[width] duration-500 ease-out"
+        className="progress-fill h-full rounded-full"
         style={{ width: `${safePercent}%`, backgroundColor: color }}
       />
     </div>

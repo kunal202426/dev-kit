@@ -1,13 +1,15 @@
 import { useEffect, useMemo, useState } from 'react'
 import { Link, useLocation, useParams } from 'react-router-dom'
-import { ArrowLeft, ArrowRight, ChevronDown, RotateCcw, SearchX } from 'lucide-react'
+import { ArrowLeft, ArrowRight, Check, ChevronDown, SearchX } from 'lucide-react'
 import { AppHeader } from '../components/AppHeader'
 import { BlockList } from '../components/Blocks'
 import { ConfirmDialog } from '../components/ConfirmDialog'
 import { EmptyState } from '../components/EmptyState'
 import { FilterBar } from '../components/FilterBar'
 import { ModuleOutline } from '../components/ModuleOutline'
-import { ProgressBar } from '../components/ProgressBar'
+import { Celebration } from '../components/Celebration'
+import { CountUp } from '../components/CountUp'
+import { ModuleMenu } from '../components/ModuleMenu'
 import { ProgressRing } from '../components/ProgressRing'
 import { useProgress } from '../lib/progress'
 import { useToast } from '../lib/toast'
@@ -18,12 +20,11 @@ import {
   sectionHasVisibleContent,
 } from '../lib/filtering'
 import type { FilterMode } from '../lib/filtering'
-import { plural } from '../lib/plural'
 import { rememberModule } from '../lib/prefs'
 import { usePersistedScroll } from '../hooks/usePersistedScroll'
 import { useScrollSpy } from '../hooks/useScrollSpy'
 import { useDocumentTitle } from '../hooks/useDocumentTitle'
-import { ModuleGlyph, moduleAccentStyle, moduleLabel } from '../components/ModuleCard'
+import { ModuleGlyph, moduleAccentStyle, moduleLabel, moduleName } from '../components/ModuleCard'
 import type { Section, Subsection } from '../types/content'
 
 interface ModulePageProps {
@@ -63,60 +64,45 @@ function SectionView({
 }) {
   const { counts } = useProgress()
   const stats = counts(idsForSection(section))
+  const isComplete = stats.total > 0 && stats.complete === stats.total
 
   return (
     <section id={`section-${section.id}`} className="scroll-mt-32" aria-labelledby={`section-title-${section.id}`}>
-      <div className="section-heading surface border border-[var(--border)] shadow-[var(--shadow-card)]">
+      <div className="section-heading" data-complete={isComplete}>
         <button
           type="button"
           onClick={onToggle}
           aria-expanded={!collapsed}
           aria-controls={`section-body-${section.id}`}
-          className="flex w-full items-start gap-3 p-3.5 text-left transition hover:bg-[var(--panel-muted)] sm:p-4"
+          className="flex w-full items-center gap-3 px-4 py-3.5 text-left"
         >
           <ChevronDown
-            className={`mt-1 h-4 w-4 shrink-0 text-[var(--muted)] transition-transform duration-200 ${collapsed ? '-rotate-90' : ''}`}
+            className={`h-4 w-4 shrink-0 text-[var(--muted)] transition-transform duration-300 ${collapsed ? '-rotate-90' : ''}`}
           />
-          <div className="min-w-0 flex-1">
-          <span className="flex flex-wrap items-center gap-2 text-xs font-bold uppercase tracking-[0.14em] text-[var(--muted)]">
-              {stats.total === 0 && (
-                <span className="rounded-full bg-[var(--panel-muted)] px-1.5 py-0.5 text-xs font-semibold normal-case tracking-normal">
-                  Reference
-                </span>
-              )}
-            </span>
-            <h2
-              id={`section-title-${section.id}`}
-              className="mt-0.5 text-base font-bold leading-snug tracking-tight sm:text-lg"
-            >
-              {section.title}
-            </h2>
-            {stats.total > 0 && (
-              <div className="mt-2 flex max-w-sm items-center gap-2">
-                <ProgressBar percent={stats.percent} color="var(--accent)" height={4} className="flex-1" />
-                <span className="shrink-0 text-xs font-semibold tabular-nums text-[var(--muted)]">
-                  {stats.complete}/{stats.total} · {stats.percent}%
-                </span>
-              </div>
-            )}
-          </div>
+          <h2 id={`section-title-${section.id}`} className="min-w-0 flex-1 text-base font-semibold leading-snug">
+            {section.title}
+          </h2>
           {stats.total > 0 && (
-            <ProgressRing
-              percent={stats.percent}
-              size={38}
-              stroke={4}
-              color="var(--accent)"
-              className="hidden sm:inline-flex"
-              label={`${section.title}: ${stats.percent}% complete`}
-            >
-              <span className="text-xs font-bold tabular-nums">{stats.percent}%</span>
-            </ProgressRing>
+            <>
+              <span className="text-xs font-semibold tabular-nums text-[var(--muted)]">
+                {stats.complete}/{stats.total}
+              </span>
+              <ProgressRing
+                percent={stats.percent}
+                size={26}
+                stroke={3.5}
+                color={isComplete ? 'var(--status-done)' : 'var(--accent)'}
+                label={`${section.title}: ${stats.percent}% complete`}
+              >
+                {isComplete && <Check className="check-pop h-3.5 w-3.5 text-[var(--status-done)]" strokeWidth={3} />}
+              </ProgressRing>
+            </>
           )}
         </button>
       </div>
 
       {!collapsed && (
-        <div id={`section-body-${section.id}`} className="content-enter mt-2.5 space-y-4">
+        <div id={`section-body-${section.id}`} className="content-enter mt-3 space-y-4">
           <BlockList
             blocks={section.blocks}
             filter={filter}
@@ -128,13 +114,10 @@ function SectionView({
             const subStats = counts(idsForBlocks(subsection.blocks))
             return (
               <div key={subsection.id} id={`subsection-${subsection.id}`} className="scroll-mt-36">
-                <div className="mb-2 flex flex-wrap items-center gap-2">
-                  <span className="text-sm font-black text-[var(--accent)]" aria-hidden="true">
-                    #
-                  </span>
-                  <h3 className="text-sm font-bold leading-snug tracking-tight sm:text-base">{subsection.title}</h3>
+                <div className="mb-2 flex flex-wrap items-baseline gap-2 px-1">
+                  <h3 className="text-sm font-semibold leading-snug sm:text-base">{subsection.title}</h3>
                   {subStats.total > 0 && (
-                    <span className="rounded-full bg-[var(--panel-muted)] px-2 py-0.5 text-xs font-semibold tabular-nums text-[var(--muted)]">
+                    <span className="text-xs font-semibold tabular-nums text-[var(--muted)]">
                       {subStats.complete}/{subStats.total}
                     </span>
                   )}
@@ -278,18 +261,6 @@ export function ModulePage({ onSearch, onSettings }: ModulePageProps) {
     : sectionAnchors[0] ?? ''
   const { previous, next } = getNeighbors(module.slug)
   const hasActiveFilter = filter !== 'all' || hideCompleted
-  const chips: { label: string; tone?: string }[] = [
-    { label: `${moduleStats.complete}/${moduleStats.total} complete` },
-    { label: `${moduleStats.todo} open` },
-    {
-      label: plural(moduleStats.gap, 'gap'),
-      tone: moduleStats.gap > 0 ? 'text-[var(--status-gap)]' : '',
-    },
-    { label: plural(module.stats.sections, 'section') },
-    ...(module.stats.scenarios > 0 ? [{ label: plural(module.stats.scenarios, 'scenario') }] : []),
-    ...(module.stats.checkboxes > 0 ? [{ label: `${module.stats.checkboxes} source checklists` }] : []),
-    ...(module.stats.code > 0 ? [{ label: plural(module.stats.code, 'code block') }] : []),
-  ]
   const toggleSection = (sectionId: string) => {
     setCollapsed((current) => {
       const next = new Set(current)
@@ -317,54 +288,53 @@ export function ModulePage({ onSearch, onSettings }: ModulePageProps) {
         onSettings={onSettings}
         module={module}
         percent={moduleStats.percent}
-        complete={moduleStats.complete}
-        total={moduleStats.total}
       />
 
-      <div className="mx-auto max-w-screen-2xl px-4 sm:px-6 lg:px-8">
-        <FilterBar
-          filter={filter}
-          onFilterChange={setFilter}
-          hideCompleted={hideCompleted}
-          onHideCompletedChange={setHideCompleted}
-          counts={filterCounts}
-          onCollapseAll={() => setCollapsed(new Set(module.sections.map((section) => section.id)))}
-          onExpandAll={() => setCollapsed(new Set())}
-          allCollapsed={allCollapsed}
-        />
-      </div>
+      <FilterBar
+        filter={filter}
+        onFilterChange={setFilter}
+        hideCompleted={hideCompleted}
+        onHideCompletedChange={setHideCompleted}
+        counts={filterCounts}
+        onCollapseAll={() => setCollapsed(new Set(module.sections.map((section) => section.id)))}
+        onExpandAll={() => setCollapsed(new Set())}
+        allCollapsed={allCollapsed}
+      />
 
       <main className="page-enter mx-auto max-w-screen-2xl px-4 pb-12 pt-4 sm:px-6 lg:px-8">
         <div className="module-layout grid gap-5">
           <div className="min-w-0">
-            <section className="module-hero relative p-5 sm:p-7">
-              <div className="relative flex flex-wrap items-start gap-4">
+            <section className="module-hero p-5 sm:p-6">
+              <div className="flex items-center gap-4">
                 <span className="module-icon-tile text-[var(--accent-ink)]">
                   <ModuleGlyph module={module} />
                 </span>
                 <div className="min-w-0 flex-1">
-                  <p className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs font-bold uppercase tracking-[0.14em] text-[var(--accent-ink)]">
-                    {moduleLabel(module)}
-                  </p>
-                  <h1 className="mt-1 text-2xl font-bold leading-tight tracking-tight sm:text-3xl">
-                    {module.title}
+                  <p className="text-xs font-semibold text-[var(--accent-ink)]">{moduleLabel(module)}</p>
+                  <h1 className="mt-0.5 text-xl font-bold leading-tight tracking-tight sm:text-2xl">
+                    {moduleName(module)}
                   </h1>
                 </div>
                 <ProgressRing
                   percent={moduleStats.percent}
-                  size={70}
-                  stroke={7}
-                  color="var(--accent)"
-                  className="ml-auto"
+                  size={60}
+                  stroke={6}
                   label={`${module.title}: ${moduleStats.percent}% complete`}
                 >
-                  <span className="text-base font-bold tabular-nums leading-none">{moduleStats.percent}%</span>
-                  <span className="mt-1 text-xs font-semibold uppercase tracking-wide text-[var(--muted)]">complete</span>
+                  <span className="text-sm font-bold tabular-nums">
+                    <CountUp value={moduleStats.percent} />%
+                  </span>
                 </ProgressRing>
+                <ModuleMenu
+                  module={module}
+                  density={scenarioDensity}
+                  onDensityChange={setScenarioDensity}
+                  onReset={() => setResetConfirmOpen(true)}
+                />
               </div>
 
               {module.intro.length > 0 && (
-                <div className="relative mt-5">
+                <div className="mt-4">
                   <BlockList
                     blocks={module.intro}
                     filter={filter}
@@ -373,65 +343,6 @@ export function ModulePage({ onSearch, onSettings }: ModulePageProps) {
                     compact
                   />
                 </div>
-              )}
-
-              <div className="relative mt-4 flex flex-wrap gap-x-4 gap-y-1 border-t border-[var(--border)] pt-3">
-                {chips.map((chip) => (
-                  <span
-                    key={chip.label}
-                    className={`text-xs font-medium ${chip.tone ?? 'text-[var(--muted)]'}`}
-                  >
-                    {chip.label}
-                  </span>
-                ))}
-              </div>
-
-              <div className="relative mt-3 flex flex-wrap items-center gap-x-3 gap-y-2">
-                <button
-                  type="button"
-                  onClick={() => setResetConfirmOpen(true)}
-                  className="flex min-h-8 items-center gap-1.5 rounded-lg border border-[var(--border)] bg-[var(--panel)]/80 px-2.5 py-1.5 text-xs font-medium transition hover:border-[var(--accent)]/40"
-                >
-                  <RotateCcw className="h-3.5 w-3.5" />
-                  Reset module progress
-                </button>
-                {module.stats.scenarios > 0 && (
-                  <div className="flex flex-wrap items-center gap-1.5" role="group" aria-label="Scenario card density">
-                    <span className="mr-1 text-xs font-medium text-[var(--muted)]">Density</span>
-                    {(['comfortable', 'compact'] as const).map((density) => (
-                      <button
-                        key={density}
-                        type="button"
-                        onClick={() => setScenarioDensity(density)}
-                        aria-pressed={scenarioDensity === density}
-                        className={`rounded-full border px-3 py-1.5 text-xs font-semibold capitalize transition ${
-                          scenarioDensity === density
-                            ? 'border-[var(--accent)] bg-[var(--accent-soft)] text-[var(--accent-ink)]'
-                            : 'border-[var(--border)] bg-[var(--panel)] text-[var(--muted)] hover:border-[var(--accent)]'
-                        }`}
-                      >
-                        {density}
-                      </button>
-                    ))}
-                  </div>
-                )}
-              </div>
-
-              {module.frontmatter && (module.frontmatter.name || module.frontmatter.description) && (
-                <details className="relative mt-4 rounded-xl border border-[var(--border)] bg-[var(--panel)]/70 p-3">
-                  <summary className="cursor-pointer text-xs font-semibold text-[var(--muted)]">
-                    Skill metadata (frontmatter)
-                  </summary>
-                  <div className="mt-2 space-y-2 text-xs leading-relaxed text-[var(--muted)]">
-                    {module.frontmatter.name && (
-                      <p>
-                        <span className="font-semibold text-[var(--text)]">name:</span>{' '}
-                        <code className="font-mono">{module.frontmatter.name}</code>
-                      </p>
-                    )}
-                    {module.frontmatter.description && <p>{module.frontmatter.description}</p>}
-                  </div>
-                </details>
               )}
             </section>
 
@@ -503,7 +414,7 @@ export function ModulePage({ onSearch, onSettings }: ModulePageProps) {
                     <span className="block text-xs font-bold uppercase tracking-wide text-[var(--muted)]">Previous</span>
                     <span className="mt-0.5 flex items-center gap-1.5 text-sm font-semibold">
                       <ModuleGlyph module={previous} className="h-4 w-4 shrink-0 text-[var(--accent-ink)]" />
-                      <span className="line-clamp-1">{previous.title}</span>
+                      <span className="line-clamp-1">{moduleName(previous)}</span>
                     </span>
                   </span>
                 </Link>
@@ -518,7 +429,7 @@ export function ModulePage({ onSearch, onSettings }: ModulePageProps) {
                   <span className="min-w-0">
                     <span className="block text-xs font-bold uppercase tracking-wide text-[var(--muted)]">Next</span>
                     <span className="mt-0.5 flex items-center justify-end gap-1.5 text-sm font-semibold">
-                      <span className="line-clamp-1">{next.title}</span>
+                      <span className="line-clamp-1">{moduleName(next)}</span>
                       <ModuleGlyph module={next} className="h-4 w-4 shrink-0 text-[var(--accent-ink)]" />
                     </span>
                   </span>
@@ -546,6 +457,8 @@ export function ModulePage({ onSearch, onSettings }: ModulePageProps) {
           />
         </div>
       </main>
+
+      <Celebration key={module.slug} sections={module.sections} />
 
       <ConfirmDialog
         open={resetConfirmOpen}

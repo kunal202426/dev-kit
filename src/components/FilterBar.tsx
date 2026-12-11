@@ -40,7 +40,7 @@ export function FilterBar({
   allCollapsed,
 }: FilterBarProps) {
   return (
-    <div className="glass sticky top-14 z-30 -mx-4 border-b border-[var(--border)] px-4 py-2.5 sm:-mx-6 sm:px-6 lg:-mx-8 lg:px-8">
+    <div className="filter-bar glass sticky top-14 z-30 px-4 py-2.5 sm:px-6 lg:px-8">
       <div className="mx-auto flex max-w-screen-2xl flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
         <div className="filter-scroll flex min-w-0 items-center gap-1 overflow-x-auto pb-0.5" role="group" aria-label="Filter checklist items">
           {MODES.map((mode) => {

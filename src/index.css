@@ -72,26 +72,10 @@ summary {
   border: 1px solid var(--border);
 }
 
-.home-hero {
-  overflow: hidden;
+.home-summary {
   border: 1px solid var(--border);
   border-radius: var(--radius-xl);
-  background: linear-gradient(125deg, color-mix(in srgb, var(--accent) 12%, var(--panel)), var(--panel) 58%);
-  box-shadow: var(--shadow-card);
-}
-
-.home-progress {
-  border: 1px solid var(--border);
-  border-radius: var(--radius-lg);
-  background: var(--panel);
-  box-shadow: var(--shadow-card);
-}
-
-.home-stat {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--space-2);
+  background: linear-gradient(120deg, color-mix(in srgb, var(--accent) 10%, var(--panel)), var(--panel) 60%);
 }
 
 .progress-track {
@@ -121,24 +105,9 @@ summary {
 }
 
 .module-hero {
-  position: relative;
-  overflow: hidden;
   border: 1px solid var(--border);
   border-radius: var(--radius-xl);
-  background: linear-gradient(120deg, color-mix(in srgb, var(--accent) 13%, var(--panel)), var(--panel) 64%);
-  box-shadow: var(--shadow-card);
-}
-
-.module-hero::after {
-  position: absolute;
-  inset: 0 0 auto auto;
-  width: 15rem;
-  height: 15rem;
-  border-radius: 50%;
-  background: color-mix(in srgb, var(--accent) 9%, transparent);
-  content: "";
-  filter: blur(3rem);
-  pointer-events: none;
+  background: linear-gradient(120deg, color-mix(in srgb, var(--accent) 11%, var(--panel)), var(--panel) 60%);
 }
 
 .accent-text {
@@ -153,13 +122,10 @@ summary {
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
   background: var(--panel);
-  box-shadow: var(--shadow-card);
-  transition: border-color 160ms ease, background-color 160ms ease, box-shadow 160ms ease, transform 160ms ease;
 }
 
 .item-card:hover {
   border-color: color-mix(in srgb, var(--accent) 48%, var(--border));
-  box-shadow: var(--shadow-lift);
 }
 
 .item-card[data-status="done"] {
@@ -338,20 +304,14 @@ summary {
 
 .module-card {
   min-width: 0;
-  overflow: hidden;
+  border: 1px solid var(--border);
   border-radius: var(--radius-lg);
   background: var(--panel);
-  transition: border-color 180ms ease, box-shadow 180ms ease, transform 180ms ease;
 }
 
 .module-card:hover {
   border-color: color-mix(in srgb, var(--accent) 55%, var(--border));
   box-shadow: var(--shadow-lift);
-  transform: translateY(-0.125rem);
-}
-
-.module-card-header {
-  background: linear-gradient(115deg, color-mix(in srgb, var(--accent) 20%, var(--panel)), var(--panel) 78%);
 }
 
 @media (min-width: 64rem) {
@@ -382,9 +342,19 @@ summary {
   position: sticky;
   z-index: 20;
   top: var(--sticky-offset);
+  border: 1px solid var(--border);
   border-radius: var(--radius-md);
-  background: color-mix(in srgb, var(--panel) 96%, transparent);
-  backdrop-filter: blur(0.75rem);
+  background: var(--panel);
+  transition: border-color 200ms ease, background-color 200ms ease;
+}
+
+.section-heading:hover {
+  border-color: color-mix(in srgb, var(--accent) 45%, var(--border));
+}
+
+.section-heading[data-complete="true"] {
+  border-color: color-mix(in srgb, var(--status-done) 45%, var(--border));
+  background: color-mix(in srgb, var(--status-done) 6%, var(--panel));
 }
 
 .module-outline {
@@ -407,14 +377,6 @@ summary {
   border-left-color: var(--accent);
   background: var(--accent-soft);
   color: var(--accent-ink);
-}
-
-.page-enter {
-  animation: page-enter 260ms ease-out both;
-}
-
-.content-enter {
-  animation: content-enter 180ms ease-out both;
 }
 
 .filter-scroll {
@@ -466,19 +428,10 @@ mark {
   scroll-margin-top: var(--sticky-offset);
 }
 
-@keyframes page-enter {
-  from { opacity: 0; transform: translateY(0.375rem); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
-@keyframes content-enter {
-  from { opacity: 0; transform: translateY(0.25rem); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after {
+    animation-delay: 0ms !important;
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     scroll-behavior: auto !important;
@@ -486,8 +439,11 @@ mark {
   }
 }
 
+@media (max-width: 40rem) {
+  :root { --sticky-offset: 9.25rem; }
+}
+
 @media (max-width: 48rem) {
-  :root { --sticky-offset: 7rem; }
   .section-heading { top: var(--sticky-offset); }
 }
 

@@ -46,5 +46,7 @@ export default defineConfig({
     outDir: 'dist',
     emptyOutDir: true,
     sourcemap: false,
+    // The CSP only allows fonts served by the app, so inlined data: fonts get blocked.
+    assetsInlineLimit: (file: string) => (/\.woff2?$/.test(file) ? false : undefined),
   },
 })

@@ -8,6 +8,7 @@ import '@fontsource/jetbrains-mono/600.css'
 import App from './App'
 import './theme.css'
 import './index.css'
+import './motion.css'
 
 ReactDOM.createRoot(document.getElementById('root') as HTMLElement).render(
   <React.StrictMode>

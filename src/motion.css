@@ -1,0 +1,199 @@
+/* Entry animations use `backwards` fill so they never override hover transforms afterwards. */
+
+:root {
+  --spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.page-enter {
+  animation: fade-in 280ms ease-out backwards;
+}
+
+.page-enter .home-summary,
+.page-enter .module-hero {
+  animation: rise 520ms var(--spring) backwards;
+}
+
+.stagger > * {
+  animation: rise 520ms var(--spring) backwards;
+  animation-delay: calc(80ms + var(--i, 0) * 55ms);
+}
+
+.cascade > * {
+  animation: rise 420ms var(--ease-out) backwards;
+}
+
+.cascade > :nth-child(2) { animation-delay: 40ms; }
+.cascade > :nth-child(3) { animation-delay: 80ms; }
+.cascade > :nth-child(4) { animation-delay: 120ms; }
+.cascade > :nth-child(5) { animation-delay: 160ms; }
+.cascade > :nth-child(6) { animation-delay: 200ms; }
+.cascade > :nth-child(n + 7) { animation-delay: 240ms; }
+
+.content-enter {
+  animation: fade-in 220ms ease-out backwards;
+}
+
+.module-card {
+  transition: transform 320ms var(--spring), box-shadow 220ms ease, border-color 220ms ease;
+}
+
+.module-card:hover {
+  transform: translateY(-0.3rem);
+}
+
+.module-card:active {
+  transform: scale(0.98);
+}
+
+.module-card .module-icon-tile {
+  transition: transform 360ms var(--spring);
+}
+
+.module-card:hover .module-icon-tile {
+  transform: scale(1.1) rotate(-6deg);
+}
+
+.item-card {
+  transition: transform 260ms var(--spring), border-color 280ms ease, background-color 280ms ease, box-shadow 220ms ease;
+}
+
+article.item-card:hover {
+  box-shadow: var(--shadow-card);
+  transform: translateY(-0.125rem);
+}
+
+.item-text {
+  transition: color 280ms ease;
+}
+
+.status-control {
+  position: relative;
+  transition: transform 220ms var(--spring), background-color 220ms ease, border-color 220ms ease, color 220ms ease;
+}
+
+.status-control:hover {
+  transform: scale(1.06);
+}
+
+.status-control:active {
+  transform: scale(0.9);
+}
+
+.status-control[data-changed="true"] .status-icon {
+  animation: pop 440ms var(--spring);
+}
+
+.status-control[data-changed="true"][data-status="done"]::after {
+  position: absolute;
+  inset: -1px;
+  border: 2px solid var(--status-done);
+  border-radius: inherit;
+  content: "";
+  opacity: 0;
+  pointer-events: none;
+  animation: ripple 600ms var(--ease-out);
+}
+
+.check-pop {
+  animation: pop 520ms var(--spring) backwards;
+}
+
+.primary-action {
+  background: var(--action-bg);
+  color: var(--action-text);
+  transition: transform 280ms var(--spring), box-shadow 220ms ease, filter 220ms ease;
+}
+
+.primary-action:hover {
+  box-shadow: 0 0.75rem 1.75rem color-mix(in srgb, var(--action-bg) 40%, transparent);
+  filter: brightness(1.08);
+  transform: translateY(-0.125rem) scale(1.03);
+}
+
+.primary-action:active {
+  transform: scale(0.96);
+}
+
+.progress-ring-value {
+  transition: stroke-dashoffset 700ms var(--ease-out), stroke 300ms ease;
+  animation: ring-fill 900ms var(--ease-out) backwards;
+}
+
+.progress-fill {
+  transform-origin: left;
+  transition: width 700ms var(--ease-out);
+  animation: bar-fill 900ms var(--ease-out) backwards;
+}
+
+.text-preview-details[open] .text-preview-full {
+  animation: rise 320ms var(--ease-out);
+}
+
+.menu-panel {
+  transform-origin: top right;
+  animation: menu-in 300ms var(--spring);
+}
+
+.confetti {
+  position: fixed;
+  z-index: 60;
+  top: 45%;
+  left: 50%;
+  pointer-events: none;
+}
+
+.confetti span {
+  position: absolute;
+  width: 0.5rem;
+  height: 0.75rem;
+  border-radius: 0.125rem;
+  opacity: 0;
+  animation: confetti 1300ms var(--ease-out) forwards;
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+}
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(0.9rem) scale(0.98); }
+}
+
+@keyframes pop {
+  0% { transform: scale(0.3) rotate(-30deg); }
+  60% { transform: scale(1.35) rotate(6deg); }
+  100% { transform: scale(1); }
+}
+
+@keyframes ripple {
+  0% { opacity: 0.9; transform: scale(1); }
+  100% { opacity: 0; transform: scale(1.5, 1.9); }
+}
+
+@keyframes ring-fill {
+  from { stroke-dashoffset: var(--ring-length); }
+}
+
+@keyframes bar-fill {
+  from { transform: scaleX(0); }
+}
+
+@keyframes menu-in {
+  from { opacity: 0; transform: scale(0.85); }
+}
+
+@keyframes confetti {
+  0% { opacity: 1; transform: translate(0, 0) rotate(0); }
+  70% { opacity: 1; }
+  100% { opacity: 0; transform: translate(var(--x), calc(var(--y) + 6rem)) rotate(var(--spin)); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .confetti { display: none; }
+  .module-card:hover,
+  .module-card:hover .module-icon-tile,
+  article.item-card:hover,
+  .primary-action:hover,
+  .status-control:hover { transform: none; }
+}
