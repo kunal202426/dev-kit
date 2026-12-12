@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-12T00:23:36.661Z",
+  "generatedAt": "2026-12-12T07:47:29.777Z",
   "source": "../dev-kit-master",
   "modules": [
     {
@@ -969,8 +969,8 @@
     {
       "slug": "01-edge-cases",
       "file": "references/01-edge-cases-workflow.md",
-      "title": "01 — Workflow Edge Cases Catalogue (290+)",
-      "name": "01 — Workflow Edge Cases Catalogue (290+)",
+      "title": "01 — Workflow Edge Cases Catalogue (400+)",
+      "name": "01 — Workflow Edge Cases Catalogue (400+)",
       "description": "How to use: at spec time, walk the flow step by step and scan the relevant sections. For each item decide: handled / not applicable / consciously accepted and write it in the spec. IDs let you reference them in tests and PRs (e.g. \"covers ON-01, ON-04\").",
       "shortDescription": "How to use: at spec time, walk the flow step by step and scan the relevant sections. For each item decide: handled / not applicable / consciously accepted and write it…",
       "frontmatter": null,
