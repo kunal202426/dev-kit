@@ -251,8 +251,8 @@ function main() {
     totalScenarios += scenarioCount
     totalCheckboxes += checkboxCount
 
-    if (file === 'references/01-edge-cases-workflow.md' && scenarioCount !== 419) {
-      failures.push(`Expected 419 scenario lines in 01, found ${scenarioCount}`)
+    if (file === 'references/01-edge-cases-workflow.md' && scenarioCount !== 420) {
+      failures.push(`Expected 420 scenario lines in 01, found ${scenarioCount}`)
     }
     if (module.stats.scenarios !== scenarioCount) {
       failures.push(`${file}: scenario cards ${module.stats.scenarios}, source lines ${scenarioCount}`)
@@ -285,9 +285,9 @@ function main() {
   )
 
   if (content.modules.length !== 12) failures.push(`Expected 12 modules, found ${content.modules.length}`)
-  if (totalScenarios !== 419) failures.push(`Expected 419 scenario cards total, found ${totalScenarios}`)
+  if (totalScenarios !== 420) failures.push(`Expected 420 scenario cards total, found ${totalScenarios}`)
   if (totalCheckboxes !== 114) failures.push(`Expected 114 existing checkboxes, found ${totalCheckboxes}`)
-  if (content.totals.scenarios !== 419) failures.push(`content.json scenario count is ${content.totals.scenarios}`)
+  if (content.totals.scenarios !== 420) failures.push(`content.json scenario count is ${content.totals.scenarios}`)
   if (content.totals.checkboxes !== 114) failures.push(`content.json checkbox count is ${content.totals.checkboxes}`)
   if (content.totals.tableRows !== totalTableRows) failures.push('Table row totals do not match')
   if (content.totals.code !== totalCodeBlocks) failures.push('Code block totals do not match')

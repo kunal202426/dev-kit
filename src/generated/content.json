@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-12T07:47:29.777Z",
+  "generatedAt": "2026-12-12T10:23:59.037Z",
   "source": "../dev-kit-master",
   "modules": [
     {
@@ -660,7 +660,7 @@
           "blocks": [
             {
               "type": "table",
-              "id": "b--start-here--5-reference-index-load-as-needed--73dd3ed1e83d",
+              "id": "b--start-here--5-reference-index-load-as-needed--4dd13cbd5ac6",
               "headers": [
                 "File",
                 "Read when"
@@ -777,15 +777,15 @@
                   "raw": "| `references/10-ai-agent-guardrails-and-checklists.md` | Failure modes specific to Claude/Codex-style agents + the pre-ship master checklist. |"
                 },
                 {
-                  "id": "t--start-here--5-reference-index-load-as-needed--43ba9d0e2537",
+                  "id": "t--start-here--5-reference-index-load-as-needed--a4df57ae35f9",
                   "cells": [
                     "`references/11-cs-fundamentals.md`",
-                    "Any feature that touches time, money, text, concurrency, networking, files, data formats, crypto, builds, or real people. 575 cases on the computer science basics behind real bugs."
+                    "Any feature that touches time, money, text, concurrency, networking, files, data formats, crypto, builds, or real people. 576 cases on the computer science basics behind real bugs."
                   ],
                   "badge": "references/11-cs-fundamentals.md",
                   "title": "",
-                  "body": "Any feature that touches time, money, text, concurrency, networking, files, data formats, crypto, builds, or real people. 575 cases on the computer science basics behind real bugs.",
-                  "raw": "| `references/11-cs-fundamentals.md` | Any feature that touches time, money, text, concurrency, networking, files, data formats, crypto, builds, or real people. 575 cases on the computer science basics behind real bugs. |"
+                  "body": "Any feature that touches time, money, text, concurrency, networking, files, data formats, crypto, builds, or real people. 576 cases on the computer science basics behind real bugs.",
+                  "raw": "| `references/11-cs-fundamentals.md` | Any feature that touches time, money, text, concurrency, networking, files, data formats, crypto, builds, or real people. 576 cases on the computer science basics behind real bugs. |"
                 }
               ]
             }
@@ -955,7 +955,7 @@
           "t--start-here--5-reference-index-load-as-needed--5e4e64197be3",
           "t--start-here--5-reference-index-load-as-needed--5fbbacc8a01c",
           "t--start-here--5-reference-index-load-as-needed--6a078050fd2b",
-          "t--start-here--5-reference-index-load-as-needed--43ba9d0e2537",
+          "t--start-here--5-reference-index-load-as-needed--a4df57ae35f9",
           "i--start-here--6-freshness-notes-researched-nov-2026-re-verify-before-relying--6cbd7f645957",
           "i--start-here--6-freshness-notes-researched-nov-2026-re-verify-before-relying--1abbac705a70",
           "i--start-here--6-freshness-notes-researched-nov-2026-re-verify-before-relying--f21450e41db6",
@@ -1220,8 +1220,8 @@
               "separator": ":",
               "title": "Username/handle squatting, impersonation, and emoji input.",
               "problem": "Reserved words (`admin`, `support`), homoglyphs, offensive names, and emoji sequences can create confusing or inconsistently counted handles.",
-              "fix": "Define whether emoji are allowed; normalize consistently; choose and document a user-visible length rule; apply uniqueness to the same normalized value; keep reserved words, confusable checks, and rename policy.",
-              "raw": "**ON-20: Username/handle squatting, impersonation, and emoji input.** Reserved words (`admin`, `support`), homoglyphs, offensive names, and emoji sequences can create confusing or inconsistently counted handles. → Define whether emoji are allowed; normalize consistently; choose and document a user-visible length rule; apply uniqueness to the same normalized value; keep reserved words, confusable checks, and rename policy."
+              "fix": "Define whether emoji are allowed; normalize consistently; choose and document a user-visible length rule; apply uniqueness to the same normalized value; keep reserved words, confusable checks, and rename policy. Canonicalize usernames with one function at signup, login and reset, and test that running it twice gives the same result, or a look-alike name can reset another user's account.",
+              "raw": "**ON-20: Username/handle squatting, impersonation, and emoji input.** Reserved words (`admin`, `support`), homoglyphs, offensive names, and emoji sequences can create confusing or inconsistently counted handles. → Define whether emoji are allowed; normalize consistently; choose and document a user-visible length rule; apply uniqueness to the same normalized value; keep reserved words, confusable checks, and rename policy. Canonicalize usernames with one function at signup, login and reset, and test that running it twice gives the same result, or a look-alike name can reset another user's account."
             },
             {
               "type": "scenario",
@@ -1410,8 +1410,8 @@
               "separator": "—",
               "title": "Password hashing.",
               "problem": "",
-              "fix": "Argon2id (preferred; e.g. m≥19 MiB, t=2, p=1 as OWASP minimum, tune up), or scrypt/bcrypt (cost ≥10–12) — never MD5/SHA-*/plain; unique salt; optional pepper in KMS; rehash on login when params upgrade.",
-              "raw": "**AU-05 — Password hashing.** → Argon2id (preferred; e.g. m≥19 MiB, t=2, p=1 as OWASP minimum, tune up), or scrypt/bcrypt (cost ≥10–12) — never MD5/SHA-*/plain; unique salt; optional pepper in KMS; rehash on login when params upgrade."
+              "fix": "Argon2id (preferred; e.g. m≥19 MiB, t=2, p=1 as OWASP minimum, tune up), or scrypt/bcrypt (cost ≥10–12) — never MD5/SHA-*/plain; unique salt; optional pepper in KMS; rehash on login when params upgrade. With bcrypt, never hash a joined string such as user id + username + password: input past 72 bytes is ignored, so a 52-character username can push the password out completely and any password logs in.",
+              "raw": "**AU-05 — Password hashing.** → Argon2id (preferred; e.g. m≥19 MiB, t=2, p=1 as OWASP minimum, tune up), or scrypt/bcrypt (cost ≥10–12) — never MD5/SHA-*/plain; unique salt; optional pepper in KMS; rehash on login when params upgrade. With bcrypt, never hash a joined string such as user id + username + password: input past 72 bytes is ignored, so a 52-character username can push the password out completely and any password logs in."
             },
             {
               "type": "scenario",
@@ -1470,8 +1470,8 @@
               "separator": "—",
               "title": "MFA enrolment interrupted.",
               "problem": "Half-enrolled secret treated as active, or user locked out.",
-              "fix": "Pending-secret state until first valid code; recovery codes (hashed, single-use) shown once; re-auth to disable MFA; rate-limit codes; TOTP clock-skew window ±1 step.",
-              "raw": "**AU-11 — MFA enrolment interrupted.** Half-enrolled secret treated as active, or user locked out. → Pending-secret state until first valid code; recovery codes (hashed, single-use) shown once; re-auth to disable MFA; rate-limit codes; TOTP clock-skew window ±1 step."
+              "fix": "Pending-secret state until first valid code; recovery codes (hashed, single-use) shown once; re-auth to disable MFA; rate-limit codes; TOTP clock-skew window ±1 step. Store the last accepted TOTP time step and reject the same code a second time, so a code seen once cannot be replayed.",
+              "raw": "**AU-11 — MFA enrolment interrupted.** Half-enrolled secret treated as active, or user locked out. → Pending-secret state until first valid code; recovery codes (hashed, single-use) shown once; re-auth to disable MFA; rate-limit codes; TOTP clock-skew window ±1 step. Store the last accepted TOTP time step and reject the same code a second time, so a code seen once cannot be replayed."
             },
             {
               "type": "scenario",
@@ -1632,19 +1632,29 @@
               "problem": "A support agent, changed recovery email, lost phone, or stale recovery code lets an attacker take over an otherwise well-protected account.",
               "fix": "Verify recovery through a trusted independent factor; notify existing verified channels about changes; invalidate sessions and unused recovery tokens after recovery; audit support actions; do not use easily researched knowledge questions.",
               "raw": "**AU-27: Account recovery becomes the weakest authentication path.** A support agent, changed recovery email, lost phone, or stale recovery code lets an attacker take over an otherwise well-protected account. → Verify recovery through a trusted independent factor; notify existing verified channels about changes; invalidate sessions and unused recovery tokens after recovery; audit support actions; do not use easily researched knowledge questions."
+            },
+            {
+              "type": "scenario",
+              "id": "AU-28",
+              "scenarioId": "AU-28",
+              "separator": ":",
+              "title": "SAML sign-in bypass.",
+              "problem": "A forged or rewrapped XML assertion, an unsigned response, or a parser that reads a different node than the one signed lets an attacker log in as anyone.",
+              "fix": "Use a maintained SAML library and keep it patched, require a valid signature on the assertion you actually read, check issuer, audience, recipient and expiry, and reject replayed assertion IDs.",
+              "raw": "**AU-28: SAML sign-in bypass.** A forged or rewrapped XML assertion, an unsigned response, or a parser that reads a different node than the one signed lets an attacker log in as anyone. → Use a maintained SAML library and keep it patched, require a valid signature on the assertion you actually read, check issuer, audience, recipient and expiry, and reject replayed assertion IDs."
             }
           ],
           "subsections": [],
           "stats": {
-            "checkable": 27,
-            "scenarios": 27,
+            "checkable": 28,
+            "scenarios": 28,
             "checkboxes": 0,
             "tables": 0,
             "tableRows": 0,
             "code": 0,
             "prose": 0,
             "links": 0,
-            "blocks": 27
+            "blocks": 28
           }
         },
         {
@@ -1700,8 +1710,8 @@
               "separator": "—",
               "title": "RLS misconfig (Supabase/Postgres).",
               "problem": "RLS disabled on a table, `USING (true)`, `SECURITY DEFINER` functions bypass RLS, service_role key shipped to browser.",
-              "fix": "RLS on by default for every table in exposed schemas; write policies per operation; review definer functions; service key server-only; test policies as different roles.",
-              "raw": "**AZ-05 — RLS misconfig (Supabase/Postgres).** RLS disabled on a table, `USING (true)`, `SECURITY DEFINER` functions bypass RLS, service_role key shipped to browser. → RLS on by default for every table in exposed schemas; write policies per operation; review definer functions; service key server-only; test policies as different roles."
+              "fix": "RLS on by default for every table in exposed schemas; write policies per operation; review definer functions; service key server-only; test policies as different roles. Views run with their owner's rights and skip RLS unless created with `security_invoker = true` (Postgres 15+), so audit every exposed view.",
+              "raw": "**AZ-05 — RLS misconfig (Supabase/Postgres).** RLS disabled on a table, `USING (true)`, `SECURITY DEFINER` functions bypass RLS, service_role key shipped to browser. → RLS on by default for every table in exposed schemas; write policies per operation; review definer functions; service key server-only; test policies as different roles. Views run with their owner's rights and skip RLS unless created with `security_invoker = true` (Postgres 15+), so audit every exposed view."
             },
             {
               "type": "scenario",
@@ -3080,8 +3090,8 @@
               "separator": "—",
               "title": "Long polling/WebSocket/SSE lifecycle.",
               "problem": "Auth expiry mid-socket, reconnect storms, missed events.",
-              "fix": "Re-auth on reconnect, resume with last-event-id, heartbeat, backoff with jitter, per-connection limits.",
-              "raw": "**AP-17 — Long polling/WebSocket/SSE lifecycle.** Auth expiry mid-socket, reconnect storms, missed events. → Re-auth on reconnect, resume with last-event-id, heartbeat, backoff with jitter, per-connection limits."
+              "fix": "Re-auth on reconnect, resume with last-event-id, heartbeat, backoff with jitter, per-connection limits. Check the `Origin` header on the WebSocket handshake: CORS does not apply to it, so another site can open a socket with the user's cookies (cross-site WebSocket hijacking).",
+              "raw": "**AP-17 — Long polling/WebSocket/SSE lifecycle.** Auth expiry mid-socket, reconnect storms, missed events. → Re-auth on reconnect, resume with last-event-id, heartbeat, backoff with jitter, per-connection limits. Check the `Origin` header on the WebSocket handshake: CORS does not apply to it, so another site can open a socket with the user's cookies (cross-site WebSocket hijacking)."
             },
             {
               "type": "scenario",
@@ -4514,8 +4524,8 @@
               "blocks": [
                 {
                   "type": "prose",
-                  "id": "b--01-edge-cases--tally--a09d47977829",
-                  "text": "Sections A through P contain 309 individually numbered scenarios, and sections Q through V add 110 more for product domains. The computer science fundamentals behind many of these cases are in `11-cs-fundamentals.md`. When a flow is new to you, search this file for its domain keywords (payment, upload, onboarding, webhook, offline, device lifecycle, account recovery) and copy relevant IDs into the spec.",
+                  "id": "b--01-edge-cases--tally--28019e2e5de3",
+                  "text": "Sections A through P contain 310 individually numbered scenarios, and sections Q through V add 110 more for product domains. The computer science fundamentals behind many of these cases are in `11-cs-fundamentals.md`. When a flow is new to you, search this file for its domain keywords (payment, upload, onboarding, webhook, offline, device lifecycle, account recovery) and copy relevant IDs into the spec.",
                   "variant": "paragraph"
                 }
               ],
@@ -5766,17 +5776,17 @@
         }
       ],
       "stats": {
-        "checkable": 419,
-        "scenarios": 419,
+        "checkable": 420,
+        "scenarios": 420,
         "checkboxes": 0,
         "tables": 0,
         "tableRows": 0,
         "code": 0,
         "prose": 4,
         "links": 11,
-        "blocks": 424,
-        "sourceLines": 515,
-        "nonBlankLines": 462,
+        "blocks": 425,
+        "sourceLines": 516,
+        "nonBlankLines": 463,
         "sections": 23,
         "subsections": 2,
         "checkableIds": [
@@ -5839,6 +5849,7 @@
           "AU-25",
           "AU-26",
           "AU-27",
+          "AU-28",
           "AZ-01",
           "AZ-02",
           "AZ-03",
@@ -11799,10 +11810,10 @@
             },
             {
               "type": "item",
-              "id": "i--07-devops--1-environments--3371ba04ba46",
+              "id": "i--07-devops--1-environments--8695eb223629",
               "itemType": "bullet",
-              "text": "Preview environments per PR (optional) with auto-teardown and no prod secrets.",
-              "raw": "- Preview environments per PR (optional) with auto-teardown and no prod secrets."
+              "text": "Preview environments per PR (optional) with auto-teardown and no prod secrets. Give previews their own database, storage and test keys, never production ones, and keep admin and debug routes behind server-side auth there too.",
+              "raw": "- Preview environments per PR (optional) with auto-teardown and no prod secrets. Give previews their own database, storage and test keys, never production ones, and keep admin and debug routes behind server-side auth there too."
             },
             {
               "type": "item",
@@ -12523,7 +12534,7 @@
         "checkableIds": [
           "i--07-devops--1-environments--969c96ecc576",
           "i--07-devops--1-environments--2b24af0d6ac8",
-          "i--07-devops--1-environments--3371ba04ba46",
+          "i--07-devops--1-environments--8695eb223629",
           "i--07-devops--1-environments--fcca3547dbe3",
           "i--07-devops--2-ci-pipeline-gates-before-merge--86d1bfc3f893",
           "i--07-devops--2-ci-pipeline-gates-before-merge--9b03bf0ca031",
@@ -17245,10 +17256,10 @@
             },
             {
               "type": "item",
-              "id": "i--11-cs-fundamentals--5-networking-http--d0c7d3e69747",
+              "id": "i--11-cs-fundamentals--5-networking-http--e48eafb40335",
               "itemType": "bullet",
-              "text": "**NW-36: HTTP/2 and proxies.** A proxy downgrades protocols, and head-of-line blocking or limits appear. → Test the whole path, not only the app server, and check stream limits.",
-              "raw": "- **NW-36: HTTP/2 and proxies.** A proxy downgrades protocols, and head-of-line blocking or limits appear. → Test the whole path, not only the app server, and check stream limits."
+              "text": "**NW-36: HTTP/2 and proxies.** A proxy downgrades protocols, and head-of-line blocking or limits appear. → Test the whole path, not only the app server, and check stream limits. Limit and count stream cancellations too: HTTP/2 Rapid Reset (CVE-2023-44487) opens and cancels streams fast enough to take a server down, so patch servers and proxies or put a protected edge in front.",
+              "raw": "- **NW-36: HTTP/2 and proxies.** A proxy downgrades protocols, and head-of-line blocking or limits appear. → Test the whole path, not only the app server, and check stream limits. Limit and count stream cancellations too: HTTP/2 Rapid Reset (CVE-2023-44487) opens and cancels streams fast enough to take a server down, so patch servers and proxies or put a protected edge in front."
             },
             {
               "type": "item",
@@ -17347,11 +17358,18 @@
               "itemType": "bullet",
               "text": "**NW-50: Geographic latency.** Round trips across continents add up when a page makes many sequential calls. → Reduce round trips, batch calls, and place data and edges near users.",
               "raw": "- **NW-50: Geographic latency.** Round trips across continents add up when a page makes many sequential calls. → Reduce round trips, batch calls, and place data and edges near users."
+            },
+            {
+              "type": "item",
+              "id": "i--11-cs-fundamentals--5-networking-http--8fc050f4a38c",
+              "itemType": "bullet",
+              "text": "**NW-51: HTTP request smuggling.** A proxy and the app disagree about where one request ends (`Content-Length` against `Transfer-Encoding`, or HTTP/2 downgraded to HTTP/1.1), so hidden bytes become the next user's request. → Use HTTP/2 to the backend where possible, reject ambiguous or duplicate length headers, keep proxy and server patched, and test the real chain.",
+              "raw": "- **NW-51: HTTP request smuggling.** A proxy and the app disagree about where one request ends (`Content-Length` against `Transfer-Encoding`, or HTTP/2 downgraded to HTTP/1.1), so hidden bytes become the next user's request. → Use HTTP/2 to the backend where possible, reject ambiguous or duplicate length headers, keep proxy and server patched, and test the real chain."
             }
           ],
           "subsections": [],
           "stats": {
-            "checkable": 50,
+            "checkable": 51,
             "scenarios": 0,
             "checkboxes": 0,
             "tables": 0,
@@ -17359,7 +17377,7 @@
             "code": 0,
             "prose": 1,
             "links": 0,
-            "blocks": 51
+            "blocks": 52
           }
         },
         {
@@ -18859,10 +18877,10 @@
             },
             {
               "type": "item",
-              "id": "i--11-cs-fundamentals--10-cryptography-randomness--8c95e4dab231",
+              "id": "i--11-cs-fundamentals--10-cryptography-randomness--9e7a5836c38f",
               "itemType": "bullet",
-              "text": "**CR-08: Encryption without authentication.** Data can be modified without detection. → Use authenticated encryption (AES-GCM or ChaCha20-Poly1305).",
-              "raw": "- **CR-08: Encryption without authentication.** Data can be modified without detection. → Use authenticated encryption (AES-GCM or ChaCha20-Poly1305)."
+              "text": "**CR-08: Encryption without authentication.** Data can be modified without detection. → Use authenticated encryption (AES-GCM or ChaCha20-Poly1305). Without it, an error that reveals whether padding was valid (a padding oracle) lets an attacker decrypt data, so return the same error for every decryption failure.",
+              "raw": "- **CR-08: Encryption without authentication.** Data can be modified without detection. → Use authenticated encryption (AES-GCM or ChaCha20-Poly1305). Without it, an error that reveals whether padding was valid (a padding oracle) lets an attacker decrypt data, so return the same error for every decryption failure."
             },
             {
               "type": "item",
@@ -19780,8 +19798,8 @@
               "blocks": [
                 {
                   "type": "prose",
-                  "id": "b--11-cs-fundamentals--tally--1216b2ebf9d1",
-                  "text": "Sections 1 through 12 contain 575 individually numbered cases. Each section starts with a short explanation of the basic idea, so it also works as a refresher on the computer science behind real bugs. Product-specific flows (booking, commerce, maps, chat, media, email delivery) are in sections Q through V of `01-edge-cases-workflow.md`.",
+                  "id": "b--11-cs-fundamentals--tally--a2abf0f619d4",
+                  "text": "Sections 1 through 12 contain 576 individually numbered cases. Each section starts with a short explanation of the basic idea, so it also works as a refresher on the computer science behind real bugs. Product-specific flows (booking, commerce, maps, chat, media, email delivery) are in sections Q through V of `01-edge-cases-workflow.md`.",
                   "variant": "paragraph"
                 }
               ],
@@ -19812,7 +19830,7 @@
         }
       ],
       "stats": {
-        "checkable": 575,
+        "checkable": 576,
         "scenarios": 0,
         "checkboxes": 0,
         "tables": 0,
@@ -19820,9 +19838,9 @@
         "code": 0,
         "prose": 16,
         "links": 0,
-        "blocks": 591,
-        "sourceLines": 651,
-        "nonBlankLines": 608,
+        "blocks": 592,
+        "sourceLines": 652,
+        "nonBlankLines": 609,
         "sections": 13,
         "subsections": 1,
         "checkableIds": [
@@ -20066,7 +20084,7 @@
           "i--11-cs-fundamentals--5-networking-http--9e90a66a3b2e",
           "i--11-cs-fundamentals--5-networking-http--66dc01f5c845",
           "i--11-cs-fundamentals--5-networking-http--8825051b722e",
-          "i--11-cs-fundamentals--5-networking-http--d0c7d3e69747",
+          "i--11-cs-fundamentals--5-networking-http--e48eafb40335",
           "i--11-cs-fundamentals--5-networking-http--ed1172eabc1e",
           "i--11-cs-fundamentals--5-networking-http--07243527bb63",
           "i--11-cs-fundamentals--5-networking-http--a17f5ba8756f",
@@ -20081,6 +20099,7 @@
           "i--11-cs-fundamentals--5-networking-http--99b9d2f98c3e",
           "i--11-cs-fundamentals--5-networking-http--deebd357a0e3",
           "i--11-cs-fundamentals--5-networking-http--7fca0a8646e1",
+          "i--11-cs-fundamentals--5-networking-http--8fc050f4a38c",
           "i--11-cs-fundamentals--6-algorithms-data-structures-performance--604bf3bc2c56",
           "i--11-cs-fundamentals--6-algorithms-data-structures-performance--48521436e6a9",
           "i--11-cs-fundamentals--6-algorithms-data-structures-performance--f86ce6d678e7",
@@ -20278,7 +20297,7 @@
           "i--11-cs-fundamentals--10-cryptography-randomness--6c7316c00a50",
           "i--11-cs-fundamentals--10-cryptography-randomness--2dba41791430",
           "i--11-cs-fundamentals--10-cryptography-randomness--c2f65dfc5267",
-          "i--11-cs-fundamentals--10-cryptography-randomness--8c95e4dab231",
+          "i--11-cs-fundamentals--10-cryptography-randomness--9e7a5836c38f",
           "i--11-cs-fundamentals--10-cryptography-randomness--96389ca2cbc2",
           "i--11-cs-fundamentals--10-cryptography-randomness--358ad696ec74",
           "i--11-cs-fundamentals--10-cryptography-randomness--cff4eacef238",
@@ -20407,17 +20426,17 @@
   ],
   "totals": {
     "modules": 12,
-    "checkable": 1741,
-    "scenarios": 419,
+    "checkable": 1743,
+    "scenarios": 420,
     "checkboxes": 114,
     "tables": 2,
     "tableRows": 21,
     "code": 9,
     "prose": 94,
     "links": 11,
-    "blocks": 1836,
-    "sourceLines": 2434,
-    "nonBlankLines": 2141,
+    "blocks": 1838,
+    "sourceLines": 2436,
+    "nonBlankLines": 2143,
     "sections": 183,
     "subsections": 7
   }
