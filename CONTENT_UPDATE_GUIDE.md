@@ -27,7 +27,7 @@ React renders the app (content, checklists, scenarios, progress)
 
 ### Step 1: Edit Source Markdown
 - Located at `C:\Users\HP\Desktop\Dev_Kit\dev-kit-master/`
-- 11 modules: `SKILL.md`, then `references/01-edge-cases-workflow.md` through `references/10-guardrails.md`
+- 12 modules: `SKILL.md`, then `references/01-edge-cases-workflow.md` through `references/11-cs-fundamentals.md`
 - Do NOT edit, rename, move, or reformat these files — they are source-of-truth and read-only.
 
 ### Step 2: Regenerate `content.json`
@@ -56,8 +56,8 @@ npm test
 | Metric | Value |
 |--------|-------|
 | Modules | 11 |
-| Checkable items | 1,055 |
-| Scenario entries (module 01) | 309 |
+| Checkable items | 1,741 |
+| Scenario entries (module 01) | 419 |
 | Existing checkboxes | 114 |
 | Tables | 2 |
 | Code blocks | 9 |

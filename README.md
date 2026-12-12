@@ -7,7 +7,7 @@
 **The open source master kit for building software end to end.**
 From the first idea to the day you ship, and every nasty surprise in between.
 
-**309 real-world failure scenarios &nbsp;·&nbsp; 1,055 checks &nbsp;·&nbsp; 11 playbooks &nbsp;·&nbsp; 100% offline**
+**419 real-world failure scenarios &nbsp;·&nbsp; 1,741 checks &nbsp;·&nbsp; 12 playbooks &nbsp;·&nbsp; 100% offline**
 
 ![Dev Kit home screen](docs/images/home.png)
 
@@ -41,6 +41,7 @@ Nobody writes these in the spec. Your users find them anyway.
 | 08 | **Privacy and compliance** | Legal trouble you did not see coming |
 | 09 | **Testing** | Finding bugs from angry reviews |
 | 10 | **AI guardrails** | Trusting AI code that only looks finished |
+| 11 | **CS fundamentals** | The basics behind real bugs: time, money, text, concurrency, networks |
 
 ## Read less. Ship better.
 
