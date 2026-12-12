@@ -61,6 +61,18 @@
       {
         "from": "build/icon.png",
         "to": "icon.png"
+      },
+      {
+        "from": "scripts/devkit.mjs",
+        "to": "cli/scripts/devkit.mjs"
+      },
+      {
+        "from": "electron/projectStore.cjs",
+        "to": "cli/electron/projectStore.cjs"
+      },
+      {
+        "from": "src/generated/content.json",
+        "to": "cli/src/generated/content.json"
       }
     ],
     "win": {

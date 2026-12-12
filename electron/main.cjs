@@ -1,6 +1,7 @@
 const { app, BrowserWindow, Menu, dialog, ipcMain, screen, session, shell } = require('electron')
 const fs = require('node:fs')
 const path = require('node:path')
+const store = require('./projectStore.cjs')
 
 const isMac = process.platform === 'darwin'
 const appId = 'com.devkit.desktop'
@@ -27,6 +28,68 @@ function writeJsonAtomic(file, value) {
   fs.mkdirSync(path.dirname(file), { recursive: true })
   fs.writeFileSync(temp, `${JSON.stringify(value, null, 2)}\n`, 'utf8')
   fs.renameSync(temp, file)
+}
+
+const GENERAL = 'general'
+const MAX_BYTES = 5 * 1024 * 1024
+
+function attempt(action) {
+  try {
+    return { ok: true, ...action() }
+  } catch (error) {
+    return { ok: false, error: error instanceof Error ? error.message : 'Something went wrong.' }
+  }
+}
+
+function marksFileFor(id) {
+  if (id === GENERAL) return userDataFile('progress.json')
+  const project = store.listProjects(app.getPath('userData')).find((entry) => entry.id === id)
+  if (!project) throw new Error('That project is no longer in the list.')
+  if (!fs.existsSync(project.path)) throw new Error(`The folder ${project.path} was not found.`)
+  return store.marksFile(project.path)
+}
+
+function readProjects() {
+  let projects = []
+  try {
+    projects = store.listProjects(app.getPath('userData'))
+  } catch {
+    // A damaged project list must not hide the general checklist.
+  }
+  return [{ id: GENERAL, name: 'General', path: '' }, ...projects].map((project) => {
+    const file = project.id === GENERAL ? userDataFile('progress.json') : store.marksFile(project.path)
+    const missing = project.id !== GENERAL && !fs.existsSync(project.path)
+    try {
+      return { ...project, ...store.readState(file), missing }
+    } catch {
+      return { ...project, statuses: {}, notes: {}, missing, broken: true }
+    }
+  })
+}
+
+// Coding agents write these files from outside the app, so changes are picked up by polling.
+function watchProjects() {
+  let previous = ''
+  const stamp = (file) => {
+    try {
+      return fs.statSync(file).mtimeMs
+    } catch {
+      return 0
+    }
+  }
+  setInterval(() => {
+    if (!mainWindow || mainWindow.isDestroyed()) return
+    let projects = []
+    try {
+      projects = store.listProjects(app.getPath('userData'))
+    } catch {
+      return
+    }
+    const files = [store.projectsFile(app.getPath('userData')), ...projects.map((project) => store.marksFile(project.path))]
+    const current = files.map(stamp).join(',')
+    if (previous && current !== previous) mainWindow.webContents.send('projects:changed')
+    previous = current
+  }, 1000)
 }
 
 function isValidBounds(bounds) {
@@ -131,25 +194,41 @@ function installIpc() {
     platform: process.platform,
   }))
 
-  ipcMain.handle('progress:load', () => {
-    const file = userDataFile('progress.json')
-    const data = readJsonFile(file)
-    if (!data || typeof data !== 'object') return null
-    return data
+  // The packaged app carries its own copy of the command, so agents do not need this repo.
+  ipcMain.handle('app:command-path', () =>
+    app.isPackaged
+      ? path.join(process.resourcesPath, 'cli', 'scripts', 'devkit.mjs')
+      : path.join(__dirname, '..', 'scripts', 'devkit.mjs'),
+  )
+
+  ipcMain.handle('projects:list', () => readProjects())
+
+  // The renderer names a project by id only. Which file gets written is decided here.
+  ipcMain.handle('projects:mark', (_event, id, changes) =>
+    attempt(() => {
+      if (!changes || typeof changes !== 'object' || JSON.stringify(changes).length > MAX_BYTES) {
+        throw new Error('Nothing valid to save.')
+      }
+      store.patchState(marksFileFor(id), changes)
+      return {}
+    }),
+  )
+
+  ipcMain.handle('projects:add', async () => {
+    const picked = await dialog.showOpenDialog(mainWindow, {
+      title: 'Choose a project folder',
+      properties: ['openDirectory'],
+    })
+    if (picked.canceled || !picked.filePaths.length) return { ok: false, canceled: true }
+    return attempt(() => store.addProject(app.getPath('userData'), picked.filePaths[0]))
   })
 
-  ipcMain.handle('progress:save', (_event, data) => {
-    try {
-      const serialized = JSON.stringify(data)
-      if (!serialized || serialized.length > 5 * 1024 * 1024) {
-        return { ok: false, error: 'Progress file is too large.' }
-      }
-      writeJsonAtomic(userDataFile('progress.json'), data)
-      return { ok: true }
-    } catch (error) {
-      return { ok: false, error: error instanceof Error ? error.message : 'Could not save progress.' }
-    }
-  })
+  ipcMain.handle('projects:remove', (_event, id) =>
+    attempt(() => {
+      store.removeProject(app.getPath('userData'), id)
+      return {}
+    }),
+  )
 
   ipcMain.handle('progress:export', async (_event, data) => {
     try {
@@ -339,6 +418,7 @@ if (!gotLock) {
     installSecurityPolicy()
     buildMenu()
     createWindow()
+    watchProjects()
 
     app.on('activate', () => {
       if (BrowserWindow.getAllWindows().length === 0) createWindow()

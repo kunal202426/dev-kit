@@ -2,8 +2,16 @@ const { contextBridge, ipcRenderer } = require('electron')
 
 contextBridge.exposeInMainWorld('devkit', {
   getAppInfo: () => ipcRenderer.invoke('app:info'),
-  loadProgress: () => ipcRenderer.invoke('progress:load'),
-  saveProgress: (data) => ipcRenderer.invoke('progress:save', data),
+  listProjects: () => ipcRenderer.invoke('projects:list'),
+  markProject: (id, changes) => ipcRenderer.invoke('projects:mark', id, changes),
+  addProject: () => ipcRenderer.invoke('projects:add'),
+  removeProject: (id) => ipcRenderer.invoke('projects:remove', id),
+  getCommandPath: () => ipcRenderer.invoke('app:command-path'),
+  onProjectsChanged: (callback) => {
+    const listener = () => callback()
+    ipcRenderer.on('projects:changed', listener)
+    return () => ipcRenderer.removeListener('projects:changed', listener)
+  },
   exportProgress: (data) => ipcRenderer.invoke('progress:export', data),
   importProgress: () => ipcRenderer.invoke('progress:import'),
   openExternal: (url) => ipcRenderer.invoke('shell:open-external', url),
