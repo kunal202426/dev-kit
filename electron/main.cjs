@@ -194,13 +194,6 @@ function installIpc() {
     platform: process.platform,
   }))
 
-  // The packaged app carries its own copy of the command, so agents do not need this repo.
-  ipcMain.handle('app:command-path', () =>
-    app.isPackaged
-      ? path.join(process.resourcesPath, 'cli', 'scripts', 'devkit.mjs')
-      : path.join(__dirname, '..', 'scripts', 'devkit.mjs'),
-  )
-
   ipcMain.handle('projects:list', () => readProjects())
 
   // The renderer names a project by id only. Which file gets written is decided here.

@@ -6,7 +6,6 @@ contextBridge.exposeInMainWorld('devkit', {
   markProject: (id, changes) => ipcRenderer.invoke('projects:mark', id, changes),
   addProject: () => ipcRenderer.invoke('projects:add'),
   removeProject: (id) => ipcRenderer.invoke('projects:remove', id),
-  getCommandPath: () => ipcRenderer.invoke('app:command-path'),
   onProjectsChanged: (callback) => {
     const listener = () => callback()
     ipcRenderer.on('projects:changed', listener)
