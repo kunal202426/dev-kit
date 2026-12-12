@@ -96,11 +96,15 @@ npm test
 
 ## Where progress is stored
 
-Progress is written to `progress.json` inside the Electron user data folder:
+General progress is written to `progress.json` inside the Electron user data folder:
 
 - Windows: `%APPDATA%\Dev Kit\progress.json`
 - macOS: `~/Library/Application Support/Dev Kit/progress.json`
 - Linux: `~/.config/Dev Kit/progress.json`
+
+That file is the "General" checklist. Each project added to the app keeps its own marks in `<project>/.agent/devkit.json`, and `projects.json` in the user data folder lists the projects. In a git repository that does not already ignore it, the marks file is added to `.git/info/exclude`.
+
+`scripts/devkit.mjs` reads and writes the same files from the command line (`init`, `find`, `show`, `mark`, `status`, `install-skill`). Run it with no arguments for usage.
 
 Window size and position go to `window-state.json` in the same folder.
 
@@ -123,7 +127,7 @@ Theme, reading size, and last module are also available from the header and the 
 
 - `contextIsolation: true`, `nodeIntegration: false`, `sandbox: true`.
 - A strict Content Security Policy is injected at build time. Production allows only local assets.
-- No network requests at runtime. No CDN, no remote fonts, no service worker. Fonts come from the system stack.
+- No network requests at runtime. No CDN, no remote fonts, no service worker. Fonts are bundled with the app.
 - External links open in the default browser, and only `http` and `https` links are allowed.
 - Every permission request is denied, and popups are blocked.
 

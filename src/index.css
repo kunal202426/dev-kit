@@ -44,12 +44,6 @@ summary {
   -webkit-tap-highlight-color: transparent;
 }
 
-.app-bg {
-  min-height: 100vh;
-  background:
-    radial-gradient(ellipse 56rem 34rem at 2% -10%, color-mix(in srgb, var(--accent) 8%, transparent), transparent 72%),
-    var(--bg);
-}
 
 .reading-text {
   font-size: var(--reading-size);
@@ -72,11 +66,6 @@ summary {
   border: 1px solid var(--border);
 }
 
-.home-summary {
-  border: 1px solid var(--border);
-  border-radius: var(--radius-xl);
-  background: linear-gradient(120deg, color-mix(in srgb, var(--accent) 10%, var(--panel)), var(--panel) 60%);
-}
 
 .progress-track {
   background: var(--ring-track);
@@ -86,13 +75,7 @@ summary {
   transition: stroke-dashoffset 450ms ease;
 }
 
-.app-mark {
-  background: var(--brand-gradient);
-}
 
-.app-mark-highlight {
-  background: radial-gradient(circle at 30% 20%, color-mix(in srgb, white 38%, transparent), transparent 58%);
-}
 
 .dialog-overlay {
   background: var(--overlay);
@@ -104,11 +87,6 @@ summary {
   backdrop-filter: blur(1rem);
 }
 
-.module-hero {
-  border: 1px solid var(--border);
-  border-radius: var(--radius-xl);
-  background: linear-gradient(120deg, color-mix(in srgb, var(--accent) 11%, var(--panel)), var(--panel) 60%);
-}
 
 .accent-text {
   color: var(--accent-ink);
@@ -302,35 +280,7 @@ summary {
   scrollbar-color: color-mix(in srgb, var(--muted) 55%, transparent) transparent;
 }
 
-.module-card {
-  min-width: 0;
-  border: 1px solid var(--border);
-  border-radius: var(--radius-lg);
-  background: var(--panel);
-}
 
-.module-card:hover {
-  border-color: color-mix(in srgb, var(--accent) 55%, var(--border));
-  box-shadow: var(--shadow-lift);
-}
-
-@media (min-width: 64rem) {
-  .module-layout {
-    grid-template-columns: minmax(0, 1fr) var(--outline-width);
-  }
-}
-
-.module-icon-tile {
-  display: grid;
-  width: 3.5rem;
-  height: 3.5rem;
-  flex: 0 0 auto;
-  place-items: center;
-  border: 1px solid color-mix(in srgb, var(--accent) 26%, var(--border));
-  border-radius: var(--radius-md);
-  background: color-mix(in srgb, var(--accent) 13%, var(--panel));
-  font-size: 1.75rem;
-}
 
 .module-icon-tile-small {
   width: 2.25rem;
@@ -445,8 +395,116 @@ mark {
   .section-heading { top: var(--sticky-offset); }
 }
 
-@media (min-width: 64rem) {
-  .scenario-card[data-density="compact"] .scenario-body {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
+
+.app-mark {
+  background: var(--action-bg);
+}
+
+.module-hero {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--panel);
+}
+
+.project-card {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: var(--space-4);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--panel);
+  padding: var(--space-4) var(--space-5);
+  text-align: left;
+  transition: border-color 180ms ease, background-color 180ms ease;
+}
+
+.project-card:hover,
+.module-tile:hover {
+  border-color: var(--faint);
+}
+
+.project-card[aria-pressed="true"] {
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 7%, var(--panel));
+}
+
+.project-card-add {
+  min-height: 5.25rem;
+  justify-content: center;
+  gap: var(--space-2);
+  border-style: dashed;
+  background: transparent;
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.module-tile {
+  display: block;
+  min-width: 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  background: var(--panel);
+  padding: var(--space-5);
+  transition: border-color 180ms ease, translate 260ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.module-tile:hover {
+  translate: 0 -2px;
+}
+
+.about-module {
+  margin-top: var(--space-3);
+}
+
+.about-module > summary {
+  width: fit-content;
+  cursor: pointer;
+  color: var(--muted);
+  font-size: 0.8125rem;
+  list-style: none;
+}
+
+.about-module[open] > summary {
+  margin-bottom: var(--space-3);
+}
+
+.button-quiet {
+  display: inline-flex;
+  min-height: 2.25rem;
+  align-items: center;
+  gap: var(--space-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--panel);
+  padding: 0 var(--space-3);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  transition: border-color 160ms ease, background-color 160ms ease;
+}
+
+.button-quiet:hover {
+  border-color: var(--faint);
+  background: var(--panel-muted);
+}
+
+.project-chip {
+  flex: 0 0 auto;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-pill);
+  padding: 0.125rem 0.625rem;
+  color: var(--muted);
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+
+.mark-note {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.375rem;
+  margin-top: var(--space-3);
+  border-top: 1px dashed var(--border);
+  padding-top: var(--space-2);
+  color: var(--muted);
+  font-size: 0.75rem;
 }

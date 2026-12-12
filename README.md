@@ -49,9 +49,21 @@ Nobody writes these in the spec. Your users find them anyway.
 - **Problem, then fix.** See what breaks and exactly what to do about it.
 - **Tick it off.** Mark each check Done, Not needed, or Gap. Know where you stand at a glance.
 - **Find anything in seconds.** One search across the whole kit.
+- **One view per project.** Keep every project's ticks separate and compare them side by side.
+- **Your coding agent keeps score.** Ask Claude Code to use Dev Kit and it records what it checked, and why.
 - **Yours alone.** No account. No cloud. No tracking. It works on a plane.
 
 ![Dev Kit checklist](docs/images/checklist.png)
+
+## Use it with Claude Code
+
+Install the skill once, from the cloned folder:
+
+```bash
+node scripts/devkit.mjs install-skill
+```
+
+It never runs on its own. In a session where you want it, type `/dev-kit` or say "use dev kit". Claude checks your code against the list and marks each item Done, Gap or Not needed, with a one line reason. The project shows up in the app and updates while Claude works.
 
 ## Built for people who ship
 

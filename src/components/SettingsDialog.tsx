@@ -43,7 +43,7 @@ const THEME_SWATCHES: Record<ThemeMode, string> = {
 export function SettingsDialog({ open, onClose, onShowShortcuts, onShowAbout }: SettingsDialogProps) {
   const { mode, setMode } = useTheme()
   const { size, increase, decrease, reset, canIncrease, canDecrease } = useFontSize()
-  const { counts, exportToFile, importFromFile, replaceStatuses, resetAll } = useProgress()
+  const { active, counts, exportToFile, importFromFile, replaceStatuses, resetAll } = useProgress()
   const { showToast } = useToast()
   const stats = useMemo(() => counts(allCheckableIds), [counts])
 
@@ -66,7 +66,7 @@ export function SettingsDialog({ open, onClose, onShowShortcuts, onShowAbout }: 
     }
     const count = result.count ?? 0
     const confirmed = window.confirm(
-      `Import ${count} saved status${count === 1 ? '' : 'es'} and replace your current progress?`,
+      `Import ${count} saved status${count === 1 ? '' : 'es'} and replace the marks in ${active.name}?`,
     )
     if (!confirmed) return
     replaceStatuses(result.statuses ?? {})
@@ -74,10 +74,10 @@ export function SettingsDialog({ open, onClose, onShowShortcuts, onShowAbout }: 
   }
 
   const onReset = () => {
-    const confirmed = window.confirm('Reset all progress? This clears every status in every module.')
+    const confirmed = window.confirm(`Reset all marks in ${active.name}? Other projects are not touched.`)
     if (!confirmed) return
     resetAll()
-    showToast('All progress reset.', 'success')
+    showToast(`All marks in ${active.name} reset.`, 'success')
   }
 
   return (
@@ -85,7 +85,7 @@ export function SettingsDialog({ open, onClose, onShowShortcuts, onShowAbout }: 
       open={open}
       onClose={onClose}
       title="Settings"
-      description="Reading, appearance, and progress for this device."
+      description={`Reading and appearance. Export, import and reset apply to ${active.name}.`}
       size="lg"
       footer={
         <div className="flex flex-wrap items-center justify-between gap-3">

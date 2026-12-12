@@ -9,14 +9,9 @@
   animation: fade-in 280ms ease-out backwards;
 }
 
-.page-enter .home-summary {
-  background-size: 180% 100%;
-  animation: rise 520ms var(--spring) backwards, drift 9s ease-in-out infinite alternate;
-}
-
 .stagger > * {
-  animation: rise 520ms var(--spring) backwards;
-  animation-delay: calc(80ms + var(--i, 0) * 55ms);
+  animation: rise 420ms var(--ease-out) backwards;
+  animation-delay: calc(40ms + var(--i, 0) * 30ms);
 }
 
 /* `rise` plays when a list opens; `reveal` is tied to scroll position. */
@@ -37,37 +32,8 @@
   animation: fade-in 220ms ease-out backwards;
 }
 
-.module-card {
-  transition: transform 320ms var(--spring), box-shadow 220ms ease, border-color 220ms ease;
-}
-
-.module-card:hover {
-  transform: perspective(40rem) rotateX(calc(var(--tilt-y, 0) * -9deg)) rotateY(calc(var(--tilt-x, 0) * 9deg))
-    translateY(-0.3rem);
-  transition-duration: 120ms, 220ms, 220ms;
-  transition-timing-function: ease-out, ease, ease;
-}
-
-.module-card:active {
-  transform: scale(0.98);
-}
-
-.module-card .module-icon-tile {
-  transition: transform 360ms var(--spring);
-}
-
-.module-card:hover .module-icon-tile {
-  transform: scale(1.12) rotate(-6deg);
-  translate: calc(var(--tilt-x, 0) * 0.5rem) calc(var(--tilt-y, 0) * 0.5rem);
-}
-
 .item-card {
   transition: transform 260ms var(--spring), border-color 280ms ease, background-color 280ms ease, box-shadow 220ms ease;
-}
-
-article.item-card:hover {
-  box-shadow: var(--shadow-card);
-  transform: translateY(-0.125rem);
 }
 
 .item-text {
@@ -80,7 +46,7 @@ article.item-card:hover {
 }
 
 .status-control:hover {
-  transform: scale(1.06);
+  transform: scale(1.03);
 }
 
 .status-control:active {
@@ -107,15 +73,21 @@ article.item-card:hover {
 }
 
 .primary-action {
+  display: inline-flex;
+  min-height: 2.25rem;
+  align-items: center;
+  gap: var(--space-2);
+  border-radius: var(--radius-sm);
   background: var(--action-bg);
+  padding: 0 var(--space-4);
   color: var(--action-text);
-  transition: transform 280ms var(--spring), box-shadow 220ms ease, filter 220ms ease;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  transition: transform 200ms var(--spring), filter 180ms ease;
 }
 
 .primary-action:hover {
-  box-shadow: 0 0.75rem 1.75rem color-mix(in srgb, var(--action-bg) 40%, transparent);
-  filter: brightness(1.08);
-  transform: translateY(-0.125rem) scale(1.03);
+  filter: brightness(1.12);
 }
 
 .primary-action:active {
@@ -140,31 +112,6 @@ article.item-card:hover {
 .menu-panel {
   transform-origin: top right;
   animation: menu-in 300ms var(--spring);
-}
-
-/* Light that follows the cursor. It sits above the card's background and below its text. */
-.glow {
-  isolation: isolate;
-}
-
-.glow:not(.section-heading) {
-  position: relative;
-}
-
-.glow::before {
-  position: absolute;
-  z-index: -1;
-  inset: 0;
-  border-radius: inherit;
-  background: radial-gradient(16rem circle at var(--mx, 50%) var(--my, 50%), color-mix(in srgb, var(--accent) 20%, transparent), transparent 70%);
-  content: "";
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 300ms ease;
-}
-
-.glow:hover::before {
-  opacity: 1;
 }
 
 /* A band of the new status color sweeps across the card. */
@@ -287,11 +234,6 @@ html[data-transition="theme"]::view-transition-new(root) {
   from { opacity: 0; scale: 0.94; translate: 0 1.75rem; }
 }
 
-@keyframes drift {
-  from { background-position: 0% 0; }
-  to { background-position: 100% 0; }
-}
-
 @keyframes sweep-a {
   from { background-position: 140% 0; }
   to { background-position: -20% 0; }
@@ -326,15 +268,11 @@ html[data-transition="theme"]::view-transition-new(root) {
 
 @media (prefers-reduced-motion: reduce) {
   .cascade > * { animation: none; }
-  .glow::before { display: none; }
-  .module-card:hover,
-  .module-card:hover .module-icon-tile,
-  article.item-card:hover,
-  .primary-action:hover,
   .status-control:hover { transform: none; }
 }
 
-/* `isolation` on the glow would otherwise trap the module menu under the section headings. */
-.module-hero.glow {
+/* The module menu must open above the section headings. */
+.module-hero {
+  position: relative;
   z-index: 25;
 }

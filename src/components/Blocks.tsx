@@ -2,6 +2,7 @@ import { useState } from 'react'
 import type { MouseEvent } from 'react'
 import { Check, Copy, ExternalLink, Info } from 'lucide-react'
 import { InlineMarkdown } from './InlineMarkdown'
+import { MarkNoteLine } from './MarkNoteLine'
 import { StatusButton } from './StatusButton'
 import { useProgress } from '../lib/progress'
 import { isBlockVisible, isGroupVisible, statusOf } from '../lib/filtering'
@@ -77,6 +78,26 @@ function TextPreview({ text, maxLength = 170 }: { text: string; maxLength?: numb
   )
 }
 
+// Entries written as "**Title.** detail" show the title and keep the rest one click away.
+function ItemText({ text, maxLength }: { text: string; maxLength: number }) {
+  const lead = text.match(/^\*\*(.+?)\*\*\s*(.+)$/s)
+  if (!lead) return <TextPreview text={text} maxLength={maxLength} />
+
+  return (
+    <div className="text-preview">
+      <span className="font-medium">
+        <InlineMarkdown text={lead[1]} />
+      </span>
+      <details className="text-preview-details">
+        <summary>More</summary>
+        <div className="text-preview-full">
+          <InlineMarkdown text={lead[2]} />
+        </div>
+      </details>
+    </div>
+  )
+}
+
 function ProseView({ block }: { block: ProseBlock }) {
   if (block.variant === 'note') {
     return (
@@ -141,7 +162,7 @@ function ItemCard({
       id={`item-${block.id}`}
       data-status={status}
       onClick={cardClickHandler(block.id, () => onCycle())}
-      className={`item-card glow surface relative cursor-pointer rounded-xl p-3.5 pl-3 sm:p-4 sm:pl-3.5 ${highlightClass(block.id, highlightId)}`}
+      className={`item-card relative cursor-pointer rounded-xl p-3.5 pl-3 sm:p-4 sm:pl-3.5 ${highlightClass(block.id, highlightId)}`}
     >
       <div className="flex items-start gap-3">
         <StatusButton status={status} onCycle={onCycle} size="sm" />
@@ -152,13 +173,14 @@ function ItemCard({
             </span>
           )}
           <div className="reading-text item-text">
-            <TextPreview text={block.text} maxLength={compact ? 105 : 145} />
+            <ItemText text={block.text} maxLength={compact ? 90 : 110} />
           </div>
           {block.itemType === 'checkbox' && block.sourceChecked && (
             <span className="ml-2 inline-flex items-center gap-1 rounded-full bg-[var(--source-checked-bg)] px-2 py-0.5 text-xs font-semibold text-[var(--source-checked-ink)]">
               <Check className="h-2.5 w-2.5" /> Checked in source
             </span>
           )}
+          <MarkNoteLine id={block.id} />
         </div>
       </div>
     </article>
@@ -178,48 +200,40 @@ function ScenarioCard({
   highlightId?: string
   density: 'comfortable' | 'compact'
 }) {
-  const excerptLength = density === 'compact' ? 110 : 200
-
   return (
     <article
       id={`item-${block.id}`}
       data-status={status}
       data-density={density}
-      className={`item-card glow scenario-card ${highlightClass(block.id, highlightId)}`}
+      className={`item-card scenario-card relative ${highlightClass(block.id, highlightId)}`}
     >
-      <div className="flex flex-wrap items-start gap-3">
+      <div className="flex items-start gap-4">
         <StatusButton status={status} onCycle={onCycle} size="sm" />
         <div className="min-w-0 flex-1">
-          <div className="flex flex-wrap items-center gap-2">
-            <span className="rounded-md bg-[var(--accent-soft)] px-2 py-1 font-mono text-xs font-bold tracking-wide text-[var(--accent-ink)]">
-              {block.scenarioId}
-            </span>
-            <span className="text-xs font-semibold uppercase tracking-wide text-[var(--muted)]">Scenario</span>
-          </div>
-          <h3 className="item-text mt-2 text-base font-bold leading-snug sm:text-lg">
+          <h3 className="item-text reading-text font-medium">
+            <span className="mr-2 font-mono text-xs text-[var(--faint)]">{block.scenarioId}</span>
             <InlineMarkdown text={block.title} />
           </h3>
+          {(block.problem || block.fix) && (
+            <details className="text-preview-details" open={density === 'comfortable' || undefined}>
+              <summary>{block.fix ? 'Fix' : 'More'}</summary>
+              <div className="text-preview-full reading-text space-y-3">
+                {block.problem && (
+                  <p className="text-[var(--muted)]">
+                    <InlineMarkdown text={block.problem} />
+                  </p>
+                )}
+                {block.fix && (
+                  <div className="scenario-fix">
+                    <InlineMarkdown text={block.fix} />
+                  </div>
+                )}
+              </div>
+            </details>
+          )}
         </div>
       </div>
-
-      <div className="scenario-body mt-4 grid gap-3">
-        {block.problem && (
-          <section className="scenario-problem">
-            <p className="text-xs font-bold uppercase tracking-wide text-[var(--muted)]">Problem</p>
-            <div className="reading-text item-text mt-2 text-[var(--muted)]">
-              <TextPreview text={block.problem} maxLength={excerptLength} />
-            </div>
-          </section>
-        )}
-        {block.fix && (
-          <section className="scenario-fix">
-            <p className="flex items-center gap-2 text-xs font-bold uppercase tracking-wide">
-              <Check className="h-4 w-4" /> Fix
-            </p>
-            <div className="reading-text mt-2"><TextPreview text={block.fix} maxLength={excerptLength} /></div>
-          </section>
-        )}
-      </div>
+      <MarkNoteLine id={block.id} />
     </article>
   )
 }
@@ -244,7 +258,7 @@ function TableRowCard({
       id={`item-${row.id}`}
       data-status={status}
       onClick={cardClickHandler(row.id, onCycle)}
-      className={`item-card glow flex cursor-pointer gap-3 rounded-lg p-3 ${highlightClass(row.id, highlightId)}`}
+      className={`item-card relative flex cursor-pointer gap-3 rounded-lg p-3 ${highlightClass(row.id, highlightId)}`}
     >
       <StatusButton status={status} onCycle={onCycle} size="sm" />
       <div className="item-body min-w-0 flex-1">
@@ -274,6 +288,7 @@ function TableRowCard({
           )
         )}
         <p className="sr-only">{headers.join(', ')}</p>
+        <MarkNoteLine id={row.id} />
       </div>
     </div>
   )
@@ -477,5 +492,5 @@ export function BlockList({ blocks, filter, hideCompleted, highlightId, compact 
     return null
   })
 
-  return <div className={`cascade ${compact ? 'space-y-2.5' : 'space-y-3.5'}`}>{rendered}</div>
+  return <div className={`cascade ${compact ? 'space-y-3' : 'space-y-4'}`}>{rendered}</div>
 }

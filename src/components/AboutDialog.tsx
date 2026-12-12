@@ -62,7 +62,7 @@ export function AboutDialog({ open, onClose }: AboutDialogProps) {
           )}
         </dl>
         <p className="mt-4 text-xs text-[var(--muted)]">
-          No accounts, no telemetry, no network calls. Progress is stored only in the app data folder on this computer.
+          No accounts, no telemetry, no network calls. The general checklist is stored in the app data folder; a project&apos;s marks are stored in its own .agent folder.
         </p>
       </div>
     </Modal>

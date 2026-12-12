@@ -7,7 +7,6 @@ import { SettingsDialog } from './components/SettingsDialog'
 import { ShortcutsDialog } from './components/ShortcutsDialog'
 import { HomePage } from './pages/HomePage'
 import { ModulePage } from './pages/ModulePage'
-import { usePointerGlow } from './hooks/usePointerGlow'
 import { FontSizeProvider, useFontSize } from './lib/fontSize'
 import { ProgressProvider, useProgress } from './lib/progress'
 import { ThemeProvider, useTheme } from './lib/theme'
@@ -20,11 +19,10 @@ function AppShell() {
   const [aboutOpen, setAboutOpen] = useState(false)
   const [resetOpen, setResetOpen] = useState(false)
 
-  const { exportToFile, importFromFile, replaceStatuses, resetAll } = useProgress()
+  const { active, exportToFile, importFromFile, replaceStatuses, resetAll } = useProgress()
   const { increase, decrease, reset } = useFontSize()
   const { setMode } = useTheme()
   const { showToast } = useToast()
-  usePointerGlow()
 
   const openSearch = useCallback(() => setSearchOpen(true), [])
   const openSettings = useCallback(() => setSettingsOpen(true), [])
@@ -48,12 +46,12 @@ function AppShell() {
     }
     const count = result.count ?? 0
     const confirmed = window.confirm(
-      `Import ${count} saved status${count === 1 ? '' : 'es'} and replace your current progress?`,
+      `Import ${count} saved status${count === 1 ? '' : 'es'} and replace the marks in ${active.name}?`,
     )
     if (!confirmed) return
     replaceStatuses(result.statuses ?? {})
     showToast(`Imported ${count} status${count === 1 ? '' : 'es'}.`, 'success')
-  }, [importFromFile, replaceStatuses, showToast])
+  }, [active.name, importFromFile, replaceStatuses, showToast])
 
   useEffect(() => {
     const unsubscribe = window.devkit?.onMenuCommand((command) => {
@@ -154,17 +152,17 @@ function AppShell() {
       <AboutDialog open={aboutOpen} onClose={() => setAboutOpen(false)} />
       <ConfirmDialog
         open={resetOpen}
-        title="Reset all progress?"
+        title={`Reset all marks in ${active.name}?`}
         confirmLabel="Reset everything"
         onCancel={() => setResetOpen(false)}
         onConfirm={() => {
           resetAll()
           setResetOpen(false)
-          showToast('All progress reset.', 'success')
+          showToast(`All marks in ${active.name} reset.`, 'success')
         }}
       >
-        This clears the status of every checkable item in all modules on this computer. Export a JSON backup first if you
-        might need it later.
+        This clears every mark in {active.name}, across all modules. Other projects are not touched. Export a JSON backup
+        first if you might need it later.
       </ConfirmDialog>
     </>
   )

@@ -44,7 +44,7 @@ export function FilterBar({
 
   return (
     <div className="filter-bar glass sticky top-14 z-30 px-4 py-2.5 sm:px-6 lg:px-8">
-      <div className="mx-auto flex max-w-screen-2xl flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+      <div className="mx-auto flex max-w-3xl flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
         <div ref={indicator.ref} className="filter-scroll relative flex min-w-0 items-center gap-1 overflow-x-auto pb-0.5" role="group" aria-label="Filter checklist items">
           <span className="slide-indicator filter-indicator" style={indicator.style} aria-hidden="true" />
           {MODES.map((mode) => {
@@ -84,7 +84,7 @@ export function FilterBar({
             title="Hide done and N/A items"
           >
             <EyeOff className="h-3.5 w-3.5" />
-            <span>Hide completed</span>
+            <span className="sr-only">Hide completed</span>
             <span
               className={`relative h-4 w-7 rounded-full border border-[var(--border)] transition ${hideCompleted ? 'bg-[var(--accent)]' : 'bg-[var(--panel-muted)]'}`}
               aria-hidden="true"

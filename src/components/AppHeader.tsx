@@ -2,7 +2,8 @@ import { Link, useNavigate } from 'react-router-dom'
 import { ArrowLeft, Moon, Search, Settings2, Sun, Monitor } from 'lucide-react'
 import { AppMark } from './AppMark'
 import { ProgressBar } from './ProgressBar'
-import { ModuleGlyph, moduleAccentStyle, moduleName } from './ModuleCard'
+import { ModuleGlyph, moduleAccentStyle, shortName } from './ModuleCard'
+import { useProgress } from '../lib/progress'
 import { useTheme } from '../lib/theme'
 import { runViewTransition } from '../lib/viewTransition'
 import type { Module } from '../types/content'
@@ -23,12 +24,13 @@ function ThemeIcon({ mode }: { mode: 'system' | 'light' | 'dark' }) {
 export function AppHeader({ onSearch, onSettings, module, percent = 0 }: AppHeaderProps) {
   const navigate = useNavigate()
   const { mode, cycleMode } = useTheme()
+  const { active } = useProgress()
   const themeLabel = mode === 'system' ? 'System' : mode === 'light' ? 'Light' : 'Dark'
   const shortcutLabel = window.devkit?.platform === 'darwin' ? '⌘ F' : 'Ctrl F'
 
   return (
     <header className="glass sticky top-0 z-40" style={module ? moduleAccentStyle(module) : undefined}>
-      <div className="mx-auto flex h-14 max-w-screen-2xl items-center gap-2.5 px-4 sm:gap-3 sm:px-6 lg:px-8">
+      <div className="mx-auto flex h-14 items-center gap-2.5 px-4 sm:gap-3 sm:px-6 lg:px-8">
         {module ? (
           <>
             <button
@@ -40,15 +42,14 @@ export function AppHeader({ onSearch, onSettings, module, percent = 0 }: AppHead
             >
               <ArrowLeft className="h-4 w-4" />
             </button>
-            <span className="module-icon-tile module-icon-tile-small text-[var(--accent-ink)]">
-              <ModuleGlyph module={module} className="h-5 w-5" />
-            </span>
-            <p className="min-w-0 flex-1 truncate text-sm font-semibold">{moduleName(module)}</p>
+            <ModuleGlyph module={module} className="h-4 w-4 shrink-0 text-[var(--module-color)]" />
+            <p className="min-w-0 flex-1 truncate text-sm font-semibold">{shortName(module)}</p>
+            <span className="project-chip">{active.name}</span>
           </>
         ) : (
-          <Link to="/" className="group flex min-w-0 items-center gap-2.5 rounded-lg pr-2" aria-label="Dev Kit home">
-            <AppMark size={32} />
-            <span className="text-sm font-bold tracking-tight">Dev Kit</span>
+          <Link to="/" className="flex min-w-0 items-center gap-2.5" aria-label="Dev Kit home">
+            <AppMark size={28} />
+            <span className="text-sm font-semibold tracking-tight">Dev Kit</span>
           </Link>
         )}
 
@@ -62,9 +63,6 @@ export function AppHeader({ onSearch, onSettings, module, percent = 0 }: AppHead
           >
             <Search className="h-4 w-4" />
             <span className="hidden md:inline">Search</span>
-            <kbd className="hidden rounded border border-[var(--border)] bg-[var(--panel-muted)] px-1.5 py-0.5 text-xs font-medium text-[var(--muted)] lg:inline">
-              {shortcutLabel}
-            </kbd>
           </button>
           <button
             type="button"

@@ -6,7 +6,6 @@ import { BlockList } from '../components/Blocks'
 import { ConfirmDialog } from '../components/ConfirmDialog'
 import { EmptyState } from '../components/EmptyState'
 import { FilterBar } from '../components/FilterBar'
-import { ModuleOutline } from '../components/ModuleOutline'
 import { CountUp } from '../components/CountUp'
 import { ModuleMenu } from '../components/ModuleMenu'
 import { ProgressRing } from '../components/ProgressRing'
@@ -23,7 +22,7 @@ import { rememberModule } from '../lib/prefs'
 import { usePersistedScroll } from '../hooks/usePersistedScroll'
 import { useScrollSpy } from '../hooks/useScrollSpy'
 import { useDocumentTitle } from '../hooks/useDocumentTitle'
-import { ModuleGlyph, moduleAccentStyle, moduleLabel, moduleName } from '../components/ModuleCard'
+import { ModuleGlyph, moduleAccentStyle, shortName } from '../components/ModuleCard'
 import type { Section, Subsection } from '../types/content'
 
 interface ModulePageProps {
@@ -67,7 +66,7 @@ function SectionView({
 
   return (
     <section id={`section-${section.id}`} className="scroll-mt-32" aria-labelledby={`section-title-${section.id}`}>
-      <div className="section-heading glow" data-complete={isComplete}>
+      <div className="section-heading" data-complete={isComplete}>
         <button
           type="button"
           onClick={onToggle}
@@ -141,7 +140,7 @@ export function ModulePage({ onSearch, onSettings }: ModulePageProps) {
   const { slug = '' } = useParams()
   const location = useLocation()
   const module = moduleBySlug.get(slug)
-  const { statuses, counts, resetModule } = useProgress()
+  const { active, statuses, counts, resetModule } = useProgress()
   const { showToast } = useToast()
   useDocumentTitle(module ? `${module.title} · Dev Kit` : 'Module not found · Dev Kit')
 
@@ -164,7 +163,8 @@ export function ModulePage({ onSearch, onSettings }: ModulePageProps) {
   useEffect(() => {
     setFilter('all')
     setHideCompleted(false)
-    setCollapsed(new Set((module?.sections.slice(1) ?? []).map((section) => section.id)))
+    const first = module?.sections.find((section) => idsForSection(section).length > 0) ?? module?.sections[0]
+    setCollapsed(new Set((module?.sections ?? []).filter((section) => section !== first).map((section) => section.id)))
     setHighlightId(undefined)
     setScenarioDensity('compact')
   }, [slug])
@@ -224,7 +224,7 @@ export function ModulePage({ onSearch, onSettings }: ModulePageProps) {
 
   if (!module) {
     return (
-      <div className="app-bg min-h-screen">
+      <div className="min-h-screen">
         <AppHeader onSearch={onSearch} onSettings={onSettings} />
         <main className="mx-auto max-w-3xl px-4 py-16">
           <EmptyState
@@ -281,7 +281,7 @@ export function ModulePage({ onSearch, onSettings }: ModulePageProps) {
   }
 
   return (
-    <div className="app-bg min-h-screen" style={moduleAccentStyle(module)}>
+    <div className="min-h-screen" style={moduleAccentStyle(module)}>
       <AppHeader
         onSearch={onSearch}
         onSettings={onSettings}
@@ -300,18 +300,17 @@ export function ModulePage({ onSearch, onSettings }: ModulePageProps) {
         allCollapsed={allCollapsed}
       />
 
-      <main className="page-enter mx-auto max-w-screen-2xl px-4 pb-12 pt-4 sm:px-6 lg:px-8">
-        <div className="module-layout grid gap-5">
+      <main className="page-enter mx-auto max-w-3xl px-6 pb-20 pt-8">
+        <div>
           <div className="min-w-0">
-            <section className="module-hero glow p-5 sm:p-6">
+            <section className="module-hero p-5">
               <div className="flex items-center gap-4">
-                <span className="module-icon-tile text-[var(--accent-ink)]">
+                <span className="module-icon-tile text-[var(--module-color)]">
                   <ModuleGlyph module={module} />
                 </span>
                 <div className="min-w-0 flex-1">
-                  <p className="text-xs font-semibold text-[var(--accent-ink)]">{moduleLabel(module)}</p>
                   <h1 className="mt-0.5 text-xl font-bold leading-tight tracking-tight sm:text-2xl">
-                    {moduleName(module)}
+                    {shortName(module)}
                   </h1>
                 </div>
                 <ProgressRing
@@ -333,7 +332,8 @@ export function ModulePage({ onSearch, onSettings }: ModulePageProps) {
               </div>
 
               {module.intro.length > 0 && (
-                <div className="mt-4">
+                <details className="about-module">
+                  <summary>About</summary>
                   <BlockList
                     blocks={module.intro}
                     filter={filter}
@@ -341,17 +341,15 @@ export function ModulePage({ onSearch, onSettings }: ModulePageProps) {
                     highlightId={highlightId}
                     compact
                   />
-                </div>
+                </details>
               )}
             </section>
 
             {visibleSections.length > 0 && (
-              <div className="mt-4 lg:hidden">
-                <label htmlFor="section-jump" className="mb-1 block text-xs font-bold uppercase tracking-[0.14em] text-[var(--muted)]">
-                  Jump to section
-                </label>
+              <div className="mt-6">
                 <select
                   id="section-jump"
+                  aria-label="Jump to section"
                   value={selectedAnchor}
                   onChange={(event) => scrollToAnchor(event.target.value)}
                   className="w-full rounded-xl border border-[var(--border)] bg-[var(--panel)] px-3 py-2.5 text-sm font-medium outline-none focus:border-[var(--accent)]"
@@ -365,7 +363,7 @@ export function ModulePage({ onSearch, onSettings }: ModulePageProps) {
               </div>
             )}
 
-            <div className="mt-4 space-y-6">
+            <div className="mt-8 space-y-8">
               {visibleSections.map((section) => (
                 <SectionView
                   key={section.id}
@@ -412,8 +410,8 @@ export function ModulePage({ onSearch, onSettings }: ModulePageProps) {
                   <span className="min-w-0">
                     <span className="block text-xs font-bold uppercase tracking-wide text-[var(--muted)]">Previous</span>
                     <span className="mt-0.5 flex items-center gap-1.5 text-sm font-semibold">
-                      <ModuleGlyph module={previous} className="h-4 w-4 shrink-0 text-[var(--accent-ink)]" />
-                      <span className="line-clamp-1">{moduleName(previous)}</span>
+                      <ModuleGlyph module={previous} className="h-4 w-4 shrink-0 text-[var(--muted)]" />
+                      <span className="line-clamp-1">{shortName(previous)}</span>
                     </span>
                   </span>
                 </Link>
@@ -428,8 +426,8 @@ export function ModulePage({ onSearch, onSettings }: ModulePageProps) {
                   <span className="min-w-0">
                     <span className="block text-xs font-bold uppercase tracking-wide text-[var(--muted)]">Next</span>
                     <span className="mt-0.5 flex items-center justify-end gap-1.5 text-sm font-semibold">
-                      <span className="line-clamp-1">{moduleName(next)}</span>
-                      <ModuleGlyph module={next} className="h-4 w-4 shrink-0 text-[var(--accent-ink)]" />
+                      <span className="line-clamp-1">{shortName(next)}</span>
+                      <ModuleGlyph module={next} className="h-4 w-4 shrink-0 text-[var(--muted)]" />
                     </span>
                   </span>
                   <ArrowRight className="h-4 w-4 shrink-0 text-[var(--muted)] transition group-hover:translate-x-0.5" />
@@ -449,22 +447,17 @@ export function ModulePage({ onSearch, onSettings }: ModulePageProps) {
             </nav>
           </div>
 
-          <ModuleOutline
-            sections={visibleSections}
-            activeId={activeSectionId}
-            onNavigate={scrollToAnchor}
-          />
         </div>
       </main>
 
       <ConfirmDialog
         open={resetConfirmOpen}
-        title="Reset this module?"
+        title={`Reset this module in ${active.name}?`}
         confirmLabel="Reset module"
         onCancel={() => setResetConfirmOpen(false)}
         onConfirm={onResetModule}
       >
-        This clears the status of every checkable item in “{module.title}”. Progress in other modules is not affected. This
+        This clears the status of every checkable item in “{module.title}”. Other modules and projects are not affected. This
         cannot be undone.
       </ConfirmDialog>
     </div>

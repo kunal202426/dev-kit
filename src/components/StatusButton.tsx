@@ -45,7 +45,7 @@ export function StatusButton({ status, onCycle, size = 'md' }: StatusButtonProps
       data-changed={changed.current}
     >
       <Icon key={status} className={`status-icon ${iconSize}`} strokeWidth={2.2} />
-      <span>{STATUS_LABELS[status]}</span>
+      {status !== 'todo' && <span>{STATUS_LABELS[status]}</span>}
     </button>
   )
 }

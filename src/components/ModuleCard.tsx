@@ -16,7 +16,7 @@ import {
   Smartphone,
 } from 'lucide-react'
 import type { LucideIcon } from 'lucide-react'
-import { ProgressRing } from './ProgressRing'
+import { ProgressBar } from './ProgressBar'
 import { useProgress } from '../lib/progress'
 import { plural } from '../lib/plural'
 import { runViewTransition } from '../lib/viewTransition'
@@ -29,12 +29,7 @@ export function moduleLabel(module: Module): string {
 
 export function moduleAccentStyle(module: Module): CSSProperties {
   const number = module.slug.match(/^(\d{2})-/)?.[1]
-  const token = number ? `--module-${number}` : '--module-start'
-  return {
-    '--accent': `var(${token})`,
-    '--accent-ink': `var(${token})`,
-    '--accent-soft': `color-mix(in srgb, var(${token}) 13%, transparent)`,
-  } as CSSProperties
+  return { '--module-color': `var(${number ? `--module-${number}` : '--module-start'})` } as CSSProperties
 }
 
 const MODULE_GLYPHS: Record<string, LucideIcon> = {
@@ -62,7 +57,26 @@ export function moduleName(module: Module): string {
   return module.title.replace(/^\d{2}\s*[\u2014:]\s*/, '')
 }
 
-export function ModuleCard({ module, index }: { module: Module; index: number }) {
+const SHORT_NAMES: Record<string, string> = {
+  start: 'Start here',
+  '01': 'Edge cases',
+  '02': 'Security',
+  '03': 'Backend',
+  '04': 'Database',
+  '05': 'Frontend',
+  '06': 'Mobile',
+  '07': 'Deployment',
+  '08': 'Privacy',
+  '09': 'Testing',
+  '10': 'AI guardrails',
+  '11': 'Fundamentals',
+}
+
+export function shortName(module: Module): string {
+  return SHORT_NAMES[module.slug.match(/^(\d{2})-/)?.[1] ?? 'start'] ?? moduleName(module)
+}
+
+export function ModuleTile({ module, index }: { module: Module; index: number }) {
   const { counts } = useProgress()
   const stats = counts(module.stats.checkableIds)
   const navigate = useNavigate()
@@ -73,31 +87,23 @@ export function ModuleCard({ module, index }: { module: Module; index: number })
       onClick={(event) => {
         if (event.ctrlKey || event.metaKey || event.shiftKey) return
         event.preventDefault()
-        // Naming only the clicked card lets it grow into the module header.
+        // Naming only the clicked tile lets it grow into the module header.
         event.currentTarget.style.viewTransitionName = 'module-panel'
         runViewTransition('morph', () => navigate(`/m/${module.slug}`))
       }}
       style={{ ...moduleAccentStyle(module), '--i': index } as CSSProperties}
       data-module={module.slug}
-      className="module-card glow group flex items-center gap-4 p-5"
-      aria-label={`Open ${module.title}`}
+      className="module-tile"
+      title={moduleName(module)}
     >
-      <span className="module-icon-tile text-[var(--accent-ink)]"><ModuleGlyph module={module} /></span>
-      <span className="min-w-0 flex-1">
-        <span className="block text-xs font-semibold text-[var(--accent-ink)]">{moduleLabel(module)}</span>
-        <span className="mt-0.5 line-clamp-2 text-base font-semibold leading-snug text-[var(--text)]">
-          {moduleName(module)}
-        </span>
-        {stats.gap > 0 && (
-          <span className="mt-1 block text-xs font-semibold text-[var(--status-gap)]">{plural(stats.gap, 'gap')}</span>
-        )}
+      <ModuleGlyph module={module} className="h-6 w-6 text-[var(--module-color)]" />
+      <span className="mt-4 flex items-baseline justify-between gap-2">
+        <span className="truncate text-base font-semibold">{shortName(module)}</span>
+        {stats.gap > 0 && <span className="shrink-0 text-xs font-semibold text-[var(--status-gap)]">{plural(stats.gap, 'gap')}</span>}
       </span>
-      <ProgressRing
-        percent={stats.percent}
-        size={48}
-        stroke={4.5}
-        label={`${module.title}: ${stats.percent}% complete`}
-      />
+      <span className="mt-3 block">
+        <ProgressBar percent={stats.percent} height={4} />
+      </span>
     </Link>
   )
 }
