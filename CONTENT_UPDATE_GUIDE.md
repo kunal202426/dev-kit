@@ -7,7 +7,7 @@ This guide explains how modifications to the source Markdown in `dev-kit-master`
 
 ## Overview
 
-- **Source folder:** `C:\Users\HP\Desktop\Dev_Kit\dev-kit-master` — **read-only**; never edit, rename, move, or reformat these files.
+- **Source folder:** `../dev-kit-master` — **read-only**; never edit, rename, move, or reformat these files.
 - **Generated file:** `src/generated/content.json` — auto-generated from source Markdown; do not edit manually.
 - **Refresh trigger:** Run `npm run build:content` or `npm run dev` or `npm test` — each regenerates `content.json` from the latest Markdown.
 
@@ -26,7 +26,7 @@ React renders the app (content, checklists, scenarios, progress)
 ```
 
 ### Step 1: Edit Source Markdown
-- Located at `C:\Users\HP\Desktop\Dev_Kit\dev-kit-master/`
+- Located at `../dev-kit-master/`
 - 12 modules: `SKILL.md`, then `references/01-edge-cases-workflow.md` through `references/11-cs-fundamentals.md`
 - Do NOT edit, rename, move, or reformat these files — they are source-of-truth and read-only.
 
