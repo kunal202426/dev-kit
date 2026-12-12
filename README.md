@@ -7,7 +7,7 @@
 **The open source master kit for building software end to end.**
 From the first idea to the day you ship, and every nasty surprise in between.
 
-**419 real-world failure scenarios &nbsp;·&nbsp; 1,741 checks &nbsp;·&nbsp; 12 playbooks &nbsp;·&nbsp; 100% offline**
+**420 real-world failure scenarios &nbsp;·&nbsp; 1,743 checks &nbsp;·&nbsp; 12 playbooks &nbsp;·&nbsp; 100% offline**
 
 ![Dev Kit home screen](docs/images/home.png)
 

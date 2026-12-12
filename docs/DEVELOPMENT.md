@@ -5,7 +5,7 @@ Dev Kit is an offline desktop reader and checklist for the **Dev Kit Master** pl
 ## What it contains
 
 - 12 modules: `SKILL.md` (shown as "Start here") plus `references/01` through `references/11`.
-- 419 scenario cards parsed from module 01, including the ones with no fix arrow.
+- 420 scenario cards parsed from module 01, including the ones with no fix arrow.
 - 114 existing `- [ ]` checklists preserved as interactive items.
 - Tables, code blocks with a Copy button, notes, research links, and section contents.
 - A status for every checkable item: Todo, Done, N/A, or Gap.
