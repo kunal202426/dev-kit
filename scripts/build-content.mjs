@@ -22,6 +22,7 @@ const MODULE_META = {
   'references/08-privacy-compliance.md': { slug: '08-privacy', accent: '#f97316', emoji: '🔐' },
   'references/09-testing-quality-observability.md': { slug: '09-testing', accent: '#84cc16', emoji: '🧪' },
   'references/10-ai-agent-guardrails-and-checklists.md': { slug: '10-guardrails', accent: '#06b6d4', emoji: '🤖' },
+  'references/11-cs-fundamentals.md': { slug: '11-cs-fundamentals', accent: '#d946ef', emoji: '🧠' },
 }
 
 function hash(value) {

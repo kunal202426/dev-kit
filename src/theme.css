@@ -81,6 +81,7 @@
   --module-08: #aa4d1d;
   --module-09: #557e1c;
   --module-10: #087398;
+  --module-11: #a21caf;
 }
 
 .dark {
@@ -143,6 +144,7 @@
   --module-08: #ffb487;
   --module-09: #c4e687;
   --module-10: #7fd5f2;
+  --module-11: #f0abfc;
   --shadow-card: 0 0.375rem 1.5rem rgba(0, 0, 0, 0.16);
   --shadow-lift: 0 1.125rem 3.125rem rgba(0, 0, 0, 0.28);
   --switch-thumb: #edf3f7;

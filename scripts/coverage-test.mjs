@@ -21,6 +21,7 @@ const expectedCheckboxes = {
   'references/08-privacy-compliance.md': 11,
   'references/09-testing-quality-observability.md': 0,
   'references/10-ai-agent-guardrails-and-checklists.md': 49,
+  'references/11-cs-fundamentals.md': 0,
 }
 
 function normalizePart(value) {
@@ -250,8 +251,8 @@ function main() {
     totalScenarios += scenarioCount
     totalCheckboxes += checkboxCount
 
-    if (file === 'references/01-edge-cases-workflow.md' && scenarioCount !== 309) {
-      failures.push(`Expected 309 scenario lines in 01, found ${scenarioCount}`)
+    if (file === 'references/01-edge-cases-workflow.md' && scenarioCount !== 419) {
+      failures.push(`Expected 419 scenario lines in 01, found ${scenarioCount}`)
     }
     if (module.stats.scenarios !== scenarioCount) {
       failures.push(`${file}: scenario cards ${module.stats.scenarios}, source lines ${scenarioCount}`)
@@ -283,10 +284,10 @@ function main() {
     `${'TOTAL'.padEnd(18)} ${String(checkedLines + skippedLines).padStart(5)} ${String(content.totals.sections).padStart(8)} ${String(content.totals.checkable).padStart(6)} ${String(totalScenarios).padStart(6)} ${String(totalCheckboxes).padStart(6)} ${String(content.totals.tables).padStart(6)} ${String(content.totals.code).padStart(5)}  ${failures.length === 0 ? '100.0%' : 'FAILED'}`,
   )
 
-  if (content.modules.length !== 11) failures.push(`Expected 11 modules, found ${content.modules.length}`)
-  if (totalScenarios !== 309) failures.push(`Expected 309 scenario cards total, found ${totalScenarios}`)
+  if (content.modules.length !== 12) failures.push(`Expected 12 modules, found ${content.modules.length}`)
+  if (totalScenarios !== 419) failures.push(`Expected 419 scenario cards total, found ${totalScenarios}`)
   if (totalCheckboxes !== 114) failures.push(`Expected 114 existing checkboxes, found ${totalCheckboxes}`)
-  if (content.totals.scenarios !== 309) failures.push(`content.json scenario count is ${content.totals.scenarios}`)
+  if (content.totals.scenarios !== 419) failures.push(`content.json scenario count is ${content.totals.scenarios}`)
   if (content.totals.checkboxes !== 114) failures.push(`content.json checkbox count is ${content.totals.checkboxes}`)
   if (content.totals.tableRows !== totalTableRows) failures.push('Table row totals do not match')
   if (content.totals.code !== totalCodeBlocks) failures.push('Code block totals do not match')

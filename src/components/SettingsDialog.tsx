@@ -74,7 +74,7 @@ export function SettingsDialog({ open, onClose, onShowShortcuts, onShowAbout }: 
   }
 
   const onReset = () => {
-    const confirmed = window.confirm('Reset all progress? This clears every status in all 11 modules.')
+    const confirmed = window.confirm('Reset all progress? This clears every status in every module.')
     if (!confirmed) return
     resetAll()
     showToast('All progress reset.', 'success')

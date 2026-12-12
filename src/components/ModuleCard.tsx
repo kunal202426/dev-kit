@@ -3,6 +3,7 @@ import { Link, useNavigate } from 'react-router-dom'
 import {
   BookOpenCheck,
   Bot,
+  Brain,
   Compass,
   Database,
   FlaskConical,
@@ -48,6 +49,7 @@ const MODULE_GLYPHS: Record<string, LucideIcon> = {
   '08': LockKeyhole,
   '09': FlaskConical,
   '10': Bot,
+  '11': Brain,
 }
 
 export function ModuleGlyph({ module, className = 'h-7 w-7' }: { module: Module; className?: string }) {
@@ -57,7 +59,7 @@ export function ModuleGlyph({ module, className = 'h-7 w-7' }: { module: Module;
 }
 
 export function moduleName(module: Module): string {
-  return module.title.replace(/^\d{2}\s*\u2014\s*/, '')
+  return module.title.replace(/^\d{2}\s*[\u2014:]\s*/, '')
 }
 
 export function ModuleCard({ module, index }: { module: Module; index: number }) {
