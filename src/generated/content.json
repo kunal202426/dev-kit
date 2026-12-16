@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "generatedAt": "2026-12-12T10:23:59.037Z",
+  "generatedAt": "2026-12-16T14:36:04.530Z",
   "source": "../dev-kit-master",
   "modules": [
     {
@@ -999,8 +999,8 @@
           "blocks": [
             {
               "type": "prose",
-              "id": "b--01-edge-cases--contents--7d7cd25490ef",
-              "text": "A. Onboarding & signup · B. Authentication & sessions · C. Authorization & multi-tenancy · D. Data integrity & concurrency · E. Payments & subscriptions · F. Files & uploads · G. Notifications, email & SMS · H. Background jobs, queues, webhooks · I. API & integration · J. Web frontend · K. Mobile & offline · L. Deployment & operations · M. Account lifecycle, privacy & deletion · N. Abuse, fraud & moderation · O. AI-feature edge cases · P. Search, lists & time · Q. Booking, scheduling & calendars · R. E-commerce, inventory & orders · S. Maps, location & geo · T. Chat, realtime & collaboration · U. Media, documents & files processing · V. Email deliverability & messaging infrastructure",
+              "id": "b--01-edge-cases--contents--939f56cf6d33",
+              "text": "A. Onboarding & signup · B. Authentication & sessions · C. Authorization & multi-tenancy · D. Data integrity & concurrency · E. Payments & subscriptions · F. Files & uploads · G. Notifications, email & SMS · H. Background jobs, queues, webhooks · I. API & integration · J. Web frontend · K. Mobile & offline · L. Deployment & operations · M. Account lifecycle, privacy & deletion · N. Abuse, fraud & moderation · O. AI-feature edge cases · P. Search, lists & time · Q. Booking, scheduling & calendars · R. E-commerce, inventory & orders · S. Maps, location & geo · T. Chat, realtime & collaboration · U. Media, documents & files processing · V. Email deliverability & messaging infrastructure · W. Desktop apps & local services",
               "variant": "contents"
             }
           ],
@@ -1862,19 +1862,39 @@
               "problem": "",
               "fix": "Entitlement checks server-side at the action, not just at screen entry.",
               "raw": "**AZ-20 — Feature gating by plan enforced only in UI.** → Entitlement checks server-side at the action, not just at screen entry."
+            },
+            {
+              "type": "scenario",
+              "id": "AZ-21",
+              "scenarioId": "AZ-21",
+              "separator": ":",
+              "title": "People approve their own requests.",
+              "problem": "The person who asked for a refund, payout, access or release can also approve it, or one account holds both sides of a two person rule.",
+              "fix": "Store who requested and who approved, refuse the same identity on the server, and cover delegation, bulk approval and account linking.",
+              "raw": "**AZ-21: People approve their own requests.** The person who asked for a refund, payout, access or release can also approve it, or one account holds both sides of a two person rule. → Store who requested and who approved, refuse the same identity on the server, and cover delegation, bulk approval and account linking."
+            },
+            {
+              "type": "scenario",
+              "id": "AZ-22",
+              "scenarioId": "AZ-22",
+              "separator": ":",
+              "title": "A second path to the same action skips the check.",
+              "problem": "The web route checks the role but the API, bulk, import, export, older version, WebSocket message or admin script does not.",
+              "fix": "List every path that reaches the action, enforce the rule in the shared service layer, and test each path with each role.",
+              "raw": "**AZ-22: A second path to the same action skips the check.** The web route checks the role but the API, bulk, import, export, older version, WebSocket message or admin script does not. → List every path that reaches the action, enforce the rule in the shared service layer, and test each path with each role."
             }
           ],
           "subsections": [],
           "stats": {
-            "checkable": 20,
-            "scenarios": 20,
+            "checkable": 22,
+            "scenarios": 22,
             "checkboxes": 0,
             "tables": 0,
             "tableRows": 0,
             "code": 0,
             "prose": 0,
             "links": 0,
-            "blocks": 20
+            "blocks": 22
           }
         },
         {
@@ -3122,19 +3142,49 @@
               "problem": "",
               "fix": "Generate types/docs from schema (single source of truth), contract tests in CI.",
               "raw": "**AP-20 — OpenAPI/contract drift.** → Generate types/docs from schema (single source of truth), contract tests in CI."
+            },
+            {
+              "type": "scenario",
+              "id": "AP-21",
+              "scenarioId": "AP-21",
+              "separator": ":",
+              "title": "A security check that checks nothing.",
+              "problem": "A function named like a guard returns true, holds a TODO or has its body commented out, or a limit exists as a setting that no code reads.",
+              "fix": "Read every validate, verify and is_allowed function, search for limits that are never used, and write a test where each guard must refuse.",
+              "raw": "**AP-21: A security check that checks nothing.** A function named like a guard returns true, holds a TODO or has its body commented out, or a limit exists as a setting that no code reads. → Read every validate, verify and is_allowed function, search for limits that are never used, and write a test where each guard must refuse."
+            },
+            {
+              "type": "scenario",
+              "id": "AP-22",
+              "scenarioId": "AP-22",
+              "separator": ":",
+              "title": "Proxy and server read one request differently.",
+              "problem": "They disagree on length headers, header names or line endings, so hidden bytes become the next request (request smuggling).",
+              "fix": "Reject ambiguous requests at the edge, keep proxy and server patched, use HTTP/2 to the backend where possible, and never hand parse requests.",
+              "raw": "**AP-22: Proxy and server read one request differently.** They disagree on length headers, header names or line endings, so hidden bytes become the next request (request smuggling). → Reject ambiguous requests at the edge, keep proxy and server patched, use HTTP/2 to the backend where possible, and never hand parse requests."
+            },
+            {
+              "type": "scenario",
+              "id": "AP-23",
+              "scenarioId": "AP-23",
+              "separator": ":",
+              "title": "A private page is cached as if public.",
+              "problem": "A URL like /account/settings.css or an ignored path part makes a CDN store a signed in response and serve it to strangers.",
+              "fix": "Send Cache-Control private or no-store on authenticated responses, cache by exact route and content type, and include every value that changes the response in the cache key.",
+              "raw": "**AP-23: A private page is cached as if public.** A URL like /account/settings.css or an ignored path part makes a CDN store a signed in response and serve it to strangers. → Send Cache-Control private or no-store on authenticated responses, cache by exact route and content type, and include every value that changes the response in the cache key."
             }
           ],
           "subsections": [],
           "stats": {
-            "checkable": 20,
-            "scenarios": 20,
+            "checkable": 23,
+            "scenarios": 23,
             "checkboxes": 0,
             "tables": 0,
             "tableRows": 0,
             "code": 0,
             "prose": 0,
             "links": 0,
-            "blocks": 20
+            "blocks": 23
           }
         },
         {
@@ -3352,19 +3402,39 @@
               "problem": "A multi-thousand-word bio can exceed client, API, database, moderation, email, or rendering limits, and may contain hostile markup or line breaks.",
               "fix": "Set documented limits in the UI and server schema, count consistently, preserve safe plain text, escape on every output surface, and test validation, rendering, edit, export, and failure recovery at and beyond the limit.",
               "raw": "**FE-21: Very long profile text or pasted content.** A multi-thousand-word bio can exceed client, API, database, moderation, email, or rendering limits, and may contain hostile markup or line breaks. → Set documented limits in the UI and server schema, count consistently, preserve safe plain text, escape on every output surface, and test validation, rendering, edit, export, and failure recovery at and beyond the limit."
+            },
+            {
+              "type": "scenario",
+              "id": "FE-22",
+              "scenarioId": "FE-22",
+              "separator": ":",
+              "title": "Messages from other windows are trusted.",
+              "problem": "A message listener acts on event.data without checking who sent it, or private data is posted to any origin.",
+              "fix": "Compare event.origin exactly (never a prefix or a substring), check event.source, validate the data, and send with a named target origin.",
+              "raw": "**FE-22: Messages from other windows are trusted.** A message listener acts on event.data without checking who sent it, or private data is posted to any origin. → Compare event.origin exactly (never a prefix or a substring), check event.source, validate the data, and send with a named target origin."
+            },
+            {
+              "type": "scenario",
+              "id": "FE-23",
+              "scenarioId": "FE-23",
+              "separator": ":",
+              "title": "The last user stays in the browser after sign out.",
+              "problem": "A service worker, IndexedDB, storage or in memory cache shows the previous account's data to the next one.",
+              "fix": "Key caches by account, clear them on sign out and account switch, never cache authenticated responses blindly, and test by switching users offline.",
+              "raw": "**FE-23: The last user stays in the browser after sign out.** A service worker, IndexedDB, storage or in memory cache shows the previous account's data to the next one. → Key caches by account, clear them on sign out and account switch, never cache authenticated responses blindly, and test by switching users offline."
             }
           ],
           "subsections": [],
           "stats": {
-            "checkable": 21,
-            "scenarios": 21,
+            "checkable": 23,
+            "scenarios": 23,
             "checkboxes": 0,
             "tables": 0,
             "tableRows": 0,
             "code": 0,
             "prose": 0,
             "links": 0,
-            "blocks": 21
+            "blocks": 23
           }
         },
         {
@@ -3852,19 +3922,29 @@
               "problem": "",
               "fix": "Throttle, off-peak, monitor, abort switch.",
               "raw": "**OP-20 — Dark launches & data backfills in prod without limits.** → Throttle, off-peak, monitor, abort switch."
+            },
+            {
+              "type": "scenario",
+              "id": "OP-21",
+              "scenarioId": "OP-21",
+              "separator": ":",
+              "title": "Outside text runs inside a CI script.",
+              "problem": "A pull request title, branch name or comment placed straight into a run step executes as shell with the job's secrets.",
+              "fix": "Pass event values through environment variables and quote them, keep untrusted jobs free of secrets and write tokens, and lint workflows.",
+              "raw": "**OP-21: Outside text runs inside a CI script.** A pull request title, branch name or comment placed straight into a run step executes as shell with the job's secrets. → Pass event values through environment variables and quote them, keep untrusted jobs free of secrets and write tokens, and lint workflows."
             }
           ],
           "subsections": [],
           "stats": {
-            "checkable": 20,
-            "scenarios": 20,
+            "checkable": 21,
+            "scenarios": 21,
             "checkboxes": 0,
             "tables": 0,
             "tableRows": 0,
             "code": 0,
             "prose": 0,
             "links": 0,
-            "blocks": 20
+            "blocks": 21
           }
         },
         {
@@ -4292,19 +4372,79 @@
               "problem": "Hallucinated dependencies (\"slopsquatting\"), insecure defaults.",
               "fix": "Verify packages exist & are legit before install; review diffs; run scanners.",
               "raw": "**AI-12 — Agent-written code/packages.** Hallucinated dependencies (\"slopsquatting\"), insecure defaults. → Verify packages exist & are legit before install; review diffs; run scanners."
+            },
+            {
+              "type": "scenario",
+              "id": "AI-13",
+              "scenarioId": "AI-13",
+              "separator": ":",
+              "title": "The agent can do what the user cannot.",
+              "problem": "A tool runs with a service account or broad key and never checks that this user may act on this record, so asking the agent bypasses permissions.",
+              "fix": "Run each tool with the requesting user's rights, check ownership inside the tool handler, and treat every id the model supplies as untrusted.",
+              "raw": "**AI-13: The agent can do what the user cannot.** A tool runs with a service account or broad key and never checks that this user may act on this record, so asking the agent bypasses permissions. → Run each tool with the requesting user's rights, check ownership inside the tool handler, and treat every id the model supplies as untrusted."
+            },
+            {
+              "type": "scenario",
+              "id": "AI-14",
+              "scenarioId": "AI-14",
+              "separator": ":",
+              "title": "Approval does not match what runs.",
+              "problem": "The user approves one action, then a different amount, target or account is used, or a retry runs it again.",
+              "fix": "Bind approval to the tool, full arguments, requester and an expiry, use it once, and ask again when anything changes.",
+              "raw": "**AI-14: Approval does not match what runs.** The user approves one action, then a different amount, target or account is used, or a retry runs it again. → Bind approval to the tool, full arguments, requester and an expiry, use it once, and ask again when anything changes."
+            },
+            {
+              "type": "scenario",
+              "id": "AI-15",
+              "scenarioId": "AI-15",
+              "separator": ":",
+              "title": "Poisoned agent memory.",
+              "problem": "Text from a web page, document or tool reply is saved as a fact or instruction and steers later tasks or other users.",
+              "fix": "Record the source of every memory, do not let untrusted content write instructions, scope memory per user, and let people inspect and delete it.",
+              "raw": "**AI-15: Poisoned agent memory.** Text from a web page, document or tool reply is saved as a fact or instruction and steers later tasks or other users. → Record the source of every memory, do not let untrusted content write instructions, scope memory per user, and let people inspect and delete it."
+            },
+            {
+              "type": "scenario",
+              "id": "AI-16",
+              "scenarioId": "AI-16",
+              "separator": ":",
+              "title": "A tool server is trusted blindly.",
+              "problem": "An MCP or plugin server sends misleading descriptions or answers, two servers claim one tool name, or it receives your whole session and keys.",
+              "fix": "Allow list servers and tools, route by the authenticated connection, give each server only the narrow access it needs, and treat its replies as input.",
+              "raw": "**AI-16: A tool server is trusted blindly.** An MCP or plugin server sends misleading descriptions or answers, two servers claim one tool name, or it receives your whole session and keys. → Allow list servers and tools, route by the authenticated connection, give each server only the narrow access it needs, and treat its replies as input."
+            },
+            {
+              "type": "scenario",
+              "id": "AI-17",
+              "scenarioId": "AI-17",
+              "separator": ":",
+              "title": "A rule in the prompt is the only guard.",
+              "problem": "The system prompt says never reveal or only for this user, and injected text talks the model out of it.",
+              "fix": "Enforce every limit in code: authorization, filtering, caps and confirmations. The prompt describes behavior, it does not protect anything.",
+              "raw": "**AI-17: A rule in the prompt is the only guard.** The system prompt says never reveal or only for this user, and injected text talks the model out of it. → Enforce every limit in code: authorization, filtering, caps and confirmations. The prompt describes behavior, it does not protect anything."
+            },
+            {
+              "type": "scenario",
+              "id": "AI-18",
+              "scenarioId": "AI-18",
+              "separator": ":",
+              "title": "Outside text makes the agent act as the victim.",
+              "problem": "An email, issue or shared document tells the agent to send, delete or share something the signed in user never asked for.",
+              "fix": "Separate reading untrusted content from acting, require confirmation that names the exact effect, and block sending private data to new destinations.",
+              "raw": "**AI-18: Outside text makes the agent act as the victim.** An email, issue or shared document tells the agent to send, delete or share something the signed in user never asked for. → Separate reading untrusted content from acting, require confirmation that names the exact effect, and block sending private data to new destinations."
             }
           ],
           "subsections": [],
           "stats": {
-            "checkable": 12,
-            "scenarios": 12,
+            "checkable": 18,
+            "scenarios": 18,
             "checkboxes": 0,
             "tables": 0,
             "tableRows": 0,
             "code": 0,
             "prose": 0,
             "links": 0,
-            "blocks": 12
+            "blocks": 18
           }
         },
         {
@@ -5773,21 +5913,102 @@
             "links": 0,
             "blocks": 15
           }
+        },
+        {
+          "id": "sec--01-edge-cases--w-desktop-apps-local-services",
+          "slug": "w-desktop-apps-local-services",
+          "title": "W. Desktop apps & local services",
+          "level": 2,
+          "blocks": [
+            {
+              "type": "scenario",
+              "id": "DK-01",
+              "scenarioId": "DK-01",
+              "separator": ":",
+              "title": "The page can reach the whole computer.",
+              "problem": "An Electron or web view app runs with Node access in the page, context isolation or sandbox off, so one script injection reads files and runs programs.",
+              "fix": "Keep nodeIntegration off and contextIsolation and sandbox on, load only your own content, and block navigation and new windows to other origins.",
+              "raw": "**DK-01: The page can reach the whole computer.** An Electron or web view app runs with Node access in the page, context isolation or sandbox off, so one script injection reads files and runs programs. → Keep nodeIntegration off and contextIsolation and sandbox on, load only your own content, and block navigation and new windows to other origins."
+            },
+            {
+              "type": "scenario",
+              "id": "DK-02",
+              "scenarioId": "DK-02",
+              "separator": ":",
+              "title": "The bridge to native code is too wide.",
+              "problem": "The preload or web view bridge offers read any file, run a command or open any URL, to every page that loads.",
+              "fix": "Expose one narrow function per feature, validate its arguments and the sender in the main process, and allow only http and https for external links.",
+              "raw": "**DK-02: The bridge to native code is too wide.** The preload or web view bridge offers read any file, run a command or open any URL, to every page that loads. → Expose one narrow function per feature, validate its arguments and the sender in the main process, and allow only http and https for external links."
+            },
+            {
+              "type": "scenario",
+              "id": "DK-03",
+              "scenarioId": "DK-03",
+              "separator": ":",
+              "title": "A local server answers anyone.",
+              "problem": "A helper listening on localhost or a local socket trusts every caller, so any web page or program can drive it.",
+              "fix": "Require a random token, check the Origin and Host headers, bind to 127.0.0.1 only, and use the operating system's peer identity for sockets.",
+              "raw": "**DK-03: A local server answers anyone.** A helper listening on localhost or a local socket trusts every caller, so any web page or program can drive it. → Require a random token, check the Origin and Host headers, bind to 127.0.0.1 only, and use the operating system's peer identity for sockets."
+            },
+            {
+              "type": "scenario",
+              "id": "DK-04",
+              "scenarioId": "DK-04",
+              "separator": ":",
+              "title": "A privileged helper or updater trusts its caller.",
+              "problem": "It writes, deletes or runs whatever path it is given, or runs an update file a normal user can replace.",
+              "fix": "Allow fixed operations only, check the file at the moment of use in a folder users cannot write, and verify signatures and versions of updates.",
+              "raw": "**DK-04: A privileged helper or updater trusts its caller.** It writes, deletes or runs whatever path it is given, or runs an update file a normal user can replace. → Allow fixed operations only, check the file at the moment of use in a folder users cannot write, and verify signatures and versions of updates."
+            },
+            {
+              "type": "item",
+              "id": "i--01-edge-cases--w-desktop-apps-local-services--3185d655c496",
+              "itemType": "bullet",
+              "text": "[Cloudflare security audit skill](https://github.com/cloudflare/security-audit-skill) (MIT) is a review method by attack surface.",
+              "raw": "- [Cloudflare security audit skill](https://github.com/cloudflare/security-audit-skill) (MIT) is a review method by attack surface."
+            },
+            {
+              "type": "item",
+              "id": "i--01-edge-cases--w-desktop-apps-local-services--5fcc5340e53c",
+              "itemType": "bullet",
+              "text": "[OWASP Top 10 for LLM applications](https://genai.owasp.org/llm-top-10/) covers prompt injection and excessive agency.",
+              "raw": "- [OWASP Top 10 for LLM applications](https://genai.owasp.org/llm-top-10/) covers prompt injection and excessive agency."
+            },
+            {
+              "type": "item",
+              "id": "i--01-edge-cases--w-desktop-apps-local-services--32a22c95da04",
+              "itemType": "bullet",
+              "text": "[Electron security checklist](https://www.electronjs.org/docs/latest/tutorial/security) covers isolation, the bridge and navigation.",
+              "raw": "- [Electron security checklist](https://www.electronjs.org/docs/latest/tutorial/security) covers isolation, the bridge and navigation."
+            }
+          ],
+          "subsections": [],
+          "stats": {
+            "checkable": 7,
+            "scenarios": 4,
+            "checkboxes": 0,
+            "tables": 0,
+            "tableRows": 0,
+            "code": 0,
+            "prose": 0,
+            "links": 0,
+            "blocks": 7
+          }
         }
       ],
       "stats": {
-        "checkable": 420,
-        "scenarios": 420,
+        "checkable": 441,
+        "scenarios": 438,
         "checkboxes": 0,
         "tables": 0,
         "tableRows": 0,
         "code": 0,
         "prose": 4,
         "links": 11,
-        "blocks": 425,
-        "sourceLines": 516,
-        "nonBlankLines": 463,
-        "sections": 23,
+        "blocks": 446,
+        "sourceLines": 543,
+        "nonBlankLines": 486,
+        "sections": 24,
         "subsections": 2,
         "checkableIds": [
           "ON-01",
@@ -5870,6 +6091,8 @@
           "AZ-18",
           "AZ-19",
           "AZ-20",
+          "AZ-21",
+          "AZ-22",
           "DA-01",
           "DA-02",
           "DA-03",
@@ -5984,6 +6207,9 @@
           "AP-18",
           "AP-19",
           "AP-20",
+          "AP-21",
+          "AP-22",
+          "AP-23",
           "FE-01",
           "FE-02",
           "FE-03",
@@ -6005,6 +6231,8 @@
           "FE-19",
           "FE-20",
           "FE-21",
+          "FE-22",
+          "FE-23",
           "MO-01",
           "MO-02",
           "MO-03",
@@ -6051,6 +6279,7 @@
           "OP-18",
           "OP-19",
           "OP-20",
+          "OP-21",
           "AC-01",
           "AC-02",
           "AC-03",
@@ -6089,6 +6318,12 @@
           "AI-10",
           "AI-11",
           "AI-12",
+          "AI-13",
+          "AI-14",
+          "AI-15",
+          "AI-16",
+          "AI-17",
+          "AI-18",
           "LT-01",
           "LT-02",
           "LT-03",
@@ -6209,7 +6444,14 @@
           "EM-12",
           "EM-13",
           "EM-14",
-          "EM-15"
+          "EM-15",
+          "DK-01",
+          "DK-02",
+          "DK-03",
+          "DK-04",
+          "i--01-edge-cases--w-desktop-apps-local-services--3185d655c496",
+          "i--01-edge-cases--w-desktop-apps-local-services--5fcc5340e53c",
+          "i--01-edge-cases--w-desktop-apps-local-services--32a22c95da04"
         ]
       }
     },
@@ -15009,6 +15251,43 @@
             },
             {
               "type": "group",
+              "id": "b--10-guardrails--6-master-pre-ship-checklist--5631d02bfd42",
+              "text": "Proof (before calling it secure)"
+            },
+            {
+              "type": "item",
+              "id": "i--10-guardrails--6-master-pre-ship-checklist--d080931dcf8f",
+              "itemType": "checkbox",
+              "text": "Every entry point is listed (routes, jobs, webhooks, consumers, tools) with who may call it and the check that enforces it",
+              "sourceChecked": false,
+              "raw": "- [ ] Every entry point is listed (routes, jobs, webhooks, consumers, tools) with who may call it and the check that enforces it"
+            },
+            {
+              "type": "item",
+              "id": "i--10-guardrails--6-master-pre-ship-checklist--87ff2311835e",
+              "itemType": "checkbox",
+              "text": "The guarantees are written as plain sentences, for example \"a customer can open only their own orders\", and each has a test",
+              "sourceChecked": false,
+              "raw": "- [ ] The guarantees are written as plain sentences, for example \"a customer can open only their own orders\", and each has a test"
+            },
+            {
+              "type": "item",
+              "id": "i--10-guardrails--6-master-pre-ship-checklist--341502488d6d",
+              "itemType": "checkbox",
+              "text": "A suspected flaw is confirmed by a test that fails before the fix and passes after it; without one it stays a lead",
+              "sourceChecked": false,
+              "raw": "- [ ] A suspected flaw is confirmed by a test that fails before the fix and passes after it; without one it stays a lead"
+            },
+            {
+              "type": "item",
+              "id": "i--10-guardrails--6-master-pre-ship-checklist--bc4280e46a39",
+              "itemType": "checkbox",
+              "text": "Every scanner warning is judged by whether the code can reach it (production or development only), and kept when unsure",
+              "sourceChecked": false,
+              "raw": "- [ ] Every scanner warning is judged by whether the code can reach it (production or development only), and kept when unsure"
+            },
+            {
+              "type": "group",
               "id": "b--10-guardrails--6-master-pre-ship-checklist--66820cf22706",
               "text": "Data"
             },
@@ -15256,15 +15535,15 @@
           ],
           "subsections": [],
           "stats": {
-            "checkable": 49,
+            "checkable": 53,
             "scenarios": 0,
-            "checkboxes": 49,
+            "checkboxes": 53,
             "tables": 0,
             "tableRows": 0,
             "code": 0,
             "prose": 1,
             "links": 0,
-            "blocks": 58
+            "blocks": 63
           }
         },
         {
@@ -15295,17 +15574,17 @@
         }
       ],
       "stats": {
-        "checkable": 95,
+        "checkable": 99,
         "scenarios": 0,
-        "checkboxes": 49,
+        "checkboxes": 53,
         "tables": 0,
         "tableRows": 0,
         "code": 5,
         "prose": 7,
         "links": 0,
-        "blocks": 115,
-        "sourceLines": 166,
-        "nonBlankLines": 147,
+        "blocks": 120,
+        "sourceLines": 172,
+        "nonBlankLines": 152,
         "sections": 8,
         "subsections": 0,
         "checkableIds": [
@@ -15377,6 +15656,10 @@
           "i--10-guardrails--6-master-pre-ship-checklist--186379d58c3e",
           "i--10-guardrails--6-master-pre-ship-checklist--d7cd05b71a7c",
           "i--10-guardrails--6-master-pre-ship-checklist--8a99a25acbe8",
+          "i--10-guardrails--6-master-pre-ship-checklist--d080931dcf8f",
+          "i--10-guardrails--6-master-pre-ship-checklist--87ff2311835e",
+          "i--10-guardrails--6-master-pre-ship-checklist--341502488d6d",
+          "i--10-guardrails--6-master-pre-ship-checklist--bc4280e46a39",
           "i--10-guardrails--6-master-pre-ship-checklist--9a5749021fd1",
           "i--10-guardrails--6-master-pre-ship-checklist--0d87543d03ce",
           "i--10-guardrails--6-master-pre-ship-checklist--170679bc1ecf",
@@ -20426,18 +20709,18 @@
   ],
   "totals": {
     "modules": 12,
-    "checkable": 1743,
-    "scenarios": 420,
-    "checkboxes": 114,
+    "checkable": 1768,
+    "scenarios": 438,
+    "checkboxes": 118,
     "tables": 2,
     "tableRows": 21,
     "code": 9,
     "prose": 94,
     "links": 11,
-    "blocks": 1838,
-    "sourceLines": 2436,
-    "nonBlankLines": 2143,
-    "sections": 183,
+    "blocks": 1864,
+    "sourceLines": 2469,
+    "nonBlankLines": 2171,
+    "sections": 184,
     "subsections": 7
   }
 }

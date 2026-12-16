@@ -55,10 +55,10 @@ npm test
 
 | Metric | Value |
 |--------|-------|
-| Modules | 11 |
-| Checkable items | 1,743 |
-| Scenario entries (module 01) | 420 |
-| Existing checkboxes | 114 |
+| Modules | 12 |
+| Checkable items | 1,768 |
+| Scenario entries (module 01) | 438 |
+| Existing checkboxes | 118 |
 | Tables | 2 |
 | Code blocks | 9 |
 

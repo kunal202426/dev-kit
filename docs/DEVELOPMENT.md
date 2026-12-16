@@ -5,8 +5,8 @@ Dev Kit is an offline desktop reader and checklist for the **Dev Kit Master** pl
 ## What it contains
 
 - 12 modules: `SKILL.md` (shown as "Start here") plus `references/01` through `references/11`.
-- 420 scenario cards parsed from module 01, including the ones with no fix arrow.
-- 114 existing `- [ ]` checklists preserved as interactive items.
+- 438 scenario cards parsed from module 01, including the ones with no fix arrow.
+- 118 existing `- [ ]` checklists preserved as interactive items.
 - Tables, code blocks with a Copy button, notes, research links, and section contents.
 - A status for every checkable item: Todo, Done, N/A, or Gap.
 - Progress rings and bars per section, module, and overall.
@@ -104,7 +104,7 @@ General progress is written to `progress.json` inside the Electron user data fol
 
 That file is the "General" checklist. Each project added to the app keeps its own marks in `<project>/.agent/devkit.json`, and `projects.json` in the user data folder lists the projects. In a git repository that does not already ignore it, the marks file is added to `.git/info/exclude`.
 
-`scripts/devkit.mjs` reads and writes the same files from the command line (`init`, `find`, `show`, `mark`, `status`, `install-skill`). Run it with no arguments for usage.
+`scripts/devkit.mjs` reads and writes the same files from the command line (`init`, `find`, `show`, `mark`, `status`, `verdict`, `install-skill`). Run it with no arguments for usage.
 
 Window size and position go to `window-state.json` in the same folder.
 

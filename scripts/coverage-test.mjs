@@ -20,7 +20,7 @@ const expectedCheckboxes = {
   'references/07-deployment-devops.md': 0,
   'references/08-privacy-compliance.md': 11,
   'references/09-testing-quality-observability.md': 0,
-  'references/10-ai-agent-guardrails-and-checklists.md': 49,
+  'references/10-ai-agent-guardrails-and-checklists.md': 53,
   'references/11-cs-fundamentals.md': 0,
 }
 
@@ -251,8 +251,8 @@ function main() {
     totalScenarios += scenarioCount
     totalCheckboxes += checkboxCount
 
-    if (file === 'references/01-edge-cases-workflow.md' && scenarioCount !== 420) {
-      failures.push(`Expected 420 scenario lines in 01, found ${scenarioCount}`)
+    if (file === 'references/01-edge-cases-workflow.md' && scenarioCount !== 438) {
+      failures.push(`Expected 438 scenario lines in 01, found ${scenarioCount}`)
     }
     if (module.stats.scenarios !== scenarioCount) {
       failures.push(`${file}: scenario cards ${module.stats.scenarios}, source lines ${scenarioCount}`)
@@ -285,10 +285,10 @@ function main() {
   )
 
   if (content.modules.length !== 12) failures.push(`Expected 12 modules, found ${content.modules.length}`)
-  if (totalScenarios !== 420) failures.push(`Expected 420 scenario cards total, found ${totalScenarios}`)
-  if (totalCheckboxes !== 114) failures.push(`Expected 114 existing checkboxes, found ${totalCheckboxes}`)
-  if (content.totals.scenarios !== 420) failures.push(`content.json scenario count is ${content.totals.scenarios}`)
-  if (content.totals.checkboxes !== 114) failures.push(`content.json checkbox count is ${content.totals.checkboxes}`)
+  if (totalScenarios !== 438) failures.push(`Expected 438 scenario cards total, found ${totalScenarios}`)
+  if (totalCheckboxes !== 118) failures.push(`Expected 118 existing checkboxes, found ${totalCheckboxes}`)
+  if (content.totals.scenarios !== 438) failures.push(`content.json scenario count is ${content.totals.scenarios}`)
+  if (content.totals.checkboxes !== 118) failures.push(`content.json checkbox count is ${content.totals.checkboxes}`)
   if (content.totals.tableRows !== totalTableRows) failures.push('Table row totals do not match')
   if (content.totals.code !== totalCodeBlocks) failures.push('Code block totals do not match')
 

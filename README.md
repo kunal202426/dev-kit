@@ -7,7 +7,7 @@
 **The open source master kit for building software end to end.**
 From the first idea to the day you ship, and every nasty surprise in between.
 
-**420 real-world failure scenarios &nbsp;·&nbsp; 1,743 checks &nbsp;·&nbsp; 12 playbooks &nbsp;·&nbsp; 100% offline**
+**438 real-world failure scenarios &nbsp;·&nbsp; 1,768 checks &nbsp;·&nbsp; 12 playbooks &nbsp;·&nbsp; 100% offline**
 
 ![Dev Kit home screen](docs/images/home.png)
 
@@ -31,7 +31,7 @@ Nobody writes these in the spec. Your users find them anyway.
 | | Playbook | What it saves you from |
 | --- | --- | --- |
 | 00 | **Start here** | Building before you have thought it through |
-| 01 | **Edge cases** | The 300+ ways real people break your flows |
+| 01 | **Edge cases** | The 400+ ways real people break your flows |
 | 02 | **Security** | Being the next breach headline |
 | 03 | **Backend and APIs** | Double charges, lost requests, silent failures |
 | 04 | **Database** | Messy data you can never clean up |
@@ -63,7 +63,7 @@ Install the skill once, from the cloned folder:
 node scripts/devkit.mjs install-skill
 ```
 
-It never runs on its own. In a session where you want it, type `/dev-kit` or say "use dev kit". Claude checks your code against the list and marks each item Done, Gap or Not needed, with a one line reason. The project shows up in the app and updates while Claude works.
+It never runs on its own. In a session where you want it, type `/dev-kit` or say "use dev kit". Claude checks your code against the list and marks each item Done, Gap or Not needed. Done and Gap need the file and line that show it, and the run ends with **SHIP** or **NOT YET**. The project shows up in the app and updates while Claude works.
 
 ## Built for people who ship
 
