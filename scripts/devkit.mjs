@@ -201,7 +201,7 @@ if (command === 'init') {
     if (item.fix) console.log(`  fix:   ${plain(item.fix)}`)
   }
   if (!ship && !gaps.length) console.log('Nothing has been marked done yet.')
-  if (unproven.length) console.log(`\n${unproven.length} done marks have no proof. Check them again: ${unproven.map((item) => item.code ?? shortId(item)).join(', ')}`)
+  if (unproven.length) console.log(`\n${unproven.length} done marks have no proof. Check them again: ${unproven.slice(0, 20).map((item) => item.code ?? shortId(item)).join(', ')}${unproven.length > 20 ? ', and more' : ''}`)
   process.exitCode = ship ? 0 : 1
 } else {
   fail(USAGE)
