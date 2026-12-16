@@ -14,8 +14,10 @@ const USAGE = `Usage: node devkit.mjs <command> [--project <folder>]
   init [name]                               track this folder as a project
   find <words or code>                      search the checklist
   show <code or id>                         print one item in full
-  mark <code or id> <done|gap|na|todo> "why" record a result
+  mark <code or id> <done|gap|na|todo> "why" --proof <file:line>
+                                            record a result (done and gap need proof)
   status                                    counts and open gaps
+  verdict                                   SHIP or NOT YET, with what blocks and the fix
   install-skill [playbook folder]           add the manual "dev-kit" skill to Claude Code`
 
 const LABELS = { done: 'done', gap: 'gap', na: 'not applicable', todo: 'not checked' }
@@ -27,11 +29,11 @@ function fail(message) {
 
 function allItems() {
   const items = []
-  const add = (module, section, id, text, code) => items.push({ module, section, id, text, code })
+  const add = (module, section, id, text, code, fix) => items.push({ module, section, id, text, code, fix })
   const walk = (module, section, blocks) => {
     for (const block of blocks) {
       if (block.type === 'scenario') {
-        add(module, section, block.id, [block.title, block.problem, block.fix].filter(Boolean).join(' '), block.scenarioId)
+        add(module, section, block.id, [block.title, block.problem, block.fix].filter(Boolean).join(' '), block.scenarioId, block.fix ?? '')
       }
       if (block.type === 'item') add(module, section, block.id, block.text, block.text.match(/^\**([A-Z]{2}-\d{2})\b/)?.[1])
       if (block.type === 'table') {
@@ -62,12 +64,28 @@ function findProject(start) {
 function matching(items, query) {
   const wanted = query.toLowerCase()
   const exact = items.filter((item) => item.code?.toLowerCase() === wanted || shortId(item) === wanted)
-  if (exact.length) return exact
+  // A test list can quote a case's code. The case itself (the one with a fix field) wins.
+  const cases = exact.filter((item) => item.fix !== undefined)
+  if (exact.length) return cases.length ? cases : exact
   const words = wanted.split(/\s+/)
   return items.filter((item) => {
     const haystack = `${item.code ?? ''} ${item.section} ${item.text}`.toLowerCase()
     return words.every((word) => haystack.includes(word))
   })
+}
+
+// A mark is only as good as the line it points at, so the line has to exist inside the project.
+function checkProof(folder, proof) {
+  const match = proof?.match(/^(.+):(\d+)$/)
+  if (!match) fail('Add --proof <file:line>: the code or test that shows it.')
+  const [, name, line] = match
+  const file = [path.resolve(name), path.resolve(folder, name)].find((candidate) => fs.existsSync(candidate) && fs.statSync(candidate).isFile())
+  if (!file) fail(`No such file: ${name}`)
+  const relative = path.relative(folder, file)
+  if (relative.startsWith('..') || path.isAbsolute(relative)) fail(`${name} is outside the project.`)
+  const lines = fs.readFileSync(file, 'utf8').replace(/\n$/, '').split('\n').length
+  if (Number(line) < 1 || Number(line) > lines) fail(`${name} has ${lines} lines, so line ${line} does not exist.`)
+  return `${relative.replaceAll('\\', '/')}:${line}`
 }
 
 process.on('uncaughtException', (error) => fail(error instanceof SyntaxError ? `The marks file is damaged, so nothing was written: ${error.message}` : error.message))
@@ -88,22 +106,31 @@ ${playbook ? `\nPlaybook: read \`${playbook}/SKILL.md\` first, then the files in
 1. Once per project, from the project's top folder (the folder that holds all its worktrees, if there are several):
    \`${run} init "Project name"\`
 2. Find the items that apply to the work: \`${run} find payment webhook\`, then \`${run} show PY-02\`.
-3. After checking the real code, record each result:
-   - \`${run} mark PY-02 done "signature verified in api/webhook.ts"\`
-   - \`${run} mark PY-05 gap "success page unlocks the plan, app/success/page.tsx"\`
+3. After checking the real code, record each result with the line that shows it:
+   - \`${run} mark PY-02 done "signature checked on the raw body" --proof api/webhook.ts:14\`
+   - \`${run} mark PY-05 gap "success page unlocks the plan" --proof app/success/page.tsx:22\`
    - \`${run} mark MO-01 na "no mobile app"\`
-4. Finish with \`${run} status\` and tell the user the gaps.
+4. Finish with \`${run} verdict\`. Tell the user SHIP or NOT YET, how many items were checked, and each gap with its fix.
+
+How to check:
+- List the entry points first (routes, jobs, webhooks, consumers, tools), with who may call each one and the check that enforces it.
+- Prefer proof by test: one that fails while the flaw is there. Point \`--proof\` at it.
+- If secret, dependency or code scanners are already set up in the project, judge each warning by whether the code can reach it. When unsure, keep it.
 
 Rules:
 - Mark \`done\` only for something you read or ran in this session. If unsure, leave it unmarked.
-- The reason names the file, test or command that shows it.
+- Never say SHIP unless \`verdict\` did, and always say how much was checked.
 - The marks are private project notes. Never commit \`.agent/devkit.json\`.
 `
 }
 
 const args = process.argv.slice(2)
-const flag = args.indexOf('--project')
-const explicit = flag >= 0 ? args.splice(flag, 2)[1] : null
+const option = (name) => {
+  const at = args.indexOf(name)
+  return at >= 0 ? args.splice(at, 2)[1] : null
+}
+const explicit = option('--project')
+const proof = option('--proof')
 const [command, ...rest] = args
 const items = allItems()
 
@@ -145,8 +172,10 @@ if (command === 'init') {
     fail(hits.length ? `"${query}" matches ${hits.length} items. Use one code or id:\n${hits.slice(0, 10).map(describe).join('\n')}` : `Nothing matches "${query}".`)
   }
   const [item] = hits
-  const change = status === 'todo' ? null : { status, by: 'claude', reason, code: item.code, text: plain(item.text).slice(0, 160) }
-  store.patchState(store.marksFile(requireProject()), { [item.id]: change })
+  const folder = requireProject()
+  const shown = status === 'done' || status === 'gap' ? { proof: checkProof(folder, proof) } : {}
+  const change = status === 'todo' ? null : { status, by: 'claude', reason, ...shown, code: item.code, text: plain(item.text).slice(0, 160) }
+  store.patchState(store.marksFile(folder), { [item.id]: change })
   console.log(`${LABELS[status]}: ${describe(item)}`)
 } else if (command === 'status') {
   const folder = requireProject()
@@ -157,6 +186,23 @@ if (command === 'init') {
   for (const item of items) {
     if (statuses[item.id] === 'gap') console.log(`gap  ${describe(item)}  (${notes[item.id]?.reason ?? 'no reason given'})`)
   }
+} else if (command === 'verdict') {
+  const folder = requireProject()
+  const { statuses, notes } = store.readState(store.marksFile(folder))
+  const gaps = items.filter((item) => statuses[item.id] === 'gap')
+  const passed = items.filter((item) => statuses[item.id] === 'done' || statuses[item.id] === 'na')
+  const unproven = passed.filter((item) => statuses[item.id] === 'done' && notes[item.id]?.by === 'claude' && !notes[item.id].proof)
+  // Not applicable alone proves nothing, so SHIP needs at least one thing that was found done.
+  const ship = !gaps.length && passed.some((item) => statuses[item.id] === 'done')
+  console.log(`${ship ? 'SHIP' : 'NOT YET'}: ${gaps.length} ${gaps.length === 1 ? 'gap' : 'gaps'}, ${passed.length + gaps.length} of ${items.length} items checked`)
+  for (const item of gaps) {
+    const note = notes[item.id]
+    console.log(`\nblocks  ${describe(item)}\n  found: ${note?.reason ?? 'no reason given'}${note?.proof ? ` (${note.proof})` : ''}`)
+    if (item.fix) console.log(`  fix:   ${plain(item.fix)}`)
+  }
+  if (!ship && !gaps.length) console.log('Nothing has been marked done yet.')
+  if (unproven.length) console.log(`\n${unproven.length} done marks have no proof. Check them again: ${unproven.map((item) => item.code ?? shortId(item)).join(', ')}`)
+  process.exitCode = ship ? 0 : 1
 } else {
   fail(USAGE)
 }

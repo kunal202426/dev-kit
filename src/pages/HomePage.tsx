@@ -20,6 +20,8 @@ interface HomePageProps {
 
 function ProjectCard({ project, active, onSelect, index }: { project: Project; active: boolean; onSelect: () => void; index: number }) {
   const stats = countStatuses(project.statuses, allCheckableIds)
+  // Same rule as `devkit.mjs verdict`. The personal checklist is not a release, so it gets none.
+  const verdict = project.id === GENERAL_ID ? null : stats.gap ? 'Not yet' : stats.done ? 'Ship' : null
   const problem = project.missing ? 'Folder not found' : project.broken ? 'Marks file damaged' : null
 
   return (
@@ -39,6 +41,12 @@ function ProjectCard({ project, active, onSelect, index }: { project: Project; a
         <span className="mt-0.5 block truncate text-sm text-[var(--muted)]">
           {problem ? (
             <span className="text-[var(--status-gap)]">{problem}</span>
+          ) : verdict ? (
+            <>
+              <span className={`font-semibold ${stats.gap ? 'text-[var(--status-gap)]' : 'text-[var(--status-done)]'}`}>{verdict}</span>
+              {' · '}
+              {stats.gap ? plural(stats.gap, 'gap') : `${stats.complete} done`}
+            </>
           ) : stats.complete || stats.gap ? (
             <>
               {stats.complete} done

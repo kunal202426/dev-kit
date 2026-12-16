@@ -12,6 +12,7 @@ export function MarkNoteLine({ id }: { id: string }) {
       <time dateTime={note.at}>{new Date(note.at).toLocaleDateString(undefined, { day: 'numeric', month: 'short' })}</time>
       <span aria-hidden="true">·</span>
       <span className="min-w-0 break-words">{note.reason}</span>
+      {note.proof && <code className="min-w-0 break-all">{note.proof}</code>}
     </p>
   )
 }

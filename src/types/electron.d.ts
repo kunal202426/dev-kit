@@ -9,6 +9,7 @@ export interface MarkNote {
   at: string
   reason?: string
   code?: string
+  proof?: string
   text: string
 }
 
